@@ -197,6 +197,34 @@ export default async function ApexAioSystemPage() {
         </div>
       </section>
 
+      {/* ── Promo film ───────────────────────────────────────────────────────
+          The 95-second launch film, recorded in the real app and the sim. It
+          has a soundtrack, so it never autoplays: the poster (the "OUT NOW"
+          title card) shows until someone presses play, and preload="none"
+          keeps the 15 MB file off the wire for everyone who doesn't. No index
+          on the heading, so the numbered sections below keep their numbers. */}
+      <section id="film" aria-labelledby="film-heading" className="container-rail scroll-mt-36 pt-20">
+        <SectionHeading
+          id="film-heading"
+          label="Watch · 95 seconds"
+          title="See it on track"
+          lead="Overlays, the race engineer, setups and the pit wall, in the real app on a real LMU session."
+        />
+        <div className="overflow-hidden rounded-card border border-line bg-black shadow-glow-soft">
+          <video
+            src="/aio/apex-aio-promo.mp4"
+            poster="/aio/apex-aio-promo-poster.jpg"
+            controls
+            playsInline
+            preload="none"
+            width={1920}
+            height={1080}
+            aria-label="Apex AIO System launch film: LMU overlays, the race engineer, setups and the team pit wall in use"
+            className="block aspect-video h-auto w-full"
+          />
+        </div>
+      </section>
+
       {/* ── Stint story ──────────────────────────────────────────────────────
           One race in five beats, scroll-driven on a desktop. */}
       <section id="stint" aria-labelledby="stint-heading" className="container-rail scroll-mt-36 py-20">

@@ -66,6 +66,17 @@ function PointList({ points, accent }: { points: ComparePoint[]; accent: "cyan" 
               <ArrowRight size={12} aria-hidden />
             </Link>
           )}
+          {point.link && (
+            <a
+              href={point.link.url}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              className="mt-2 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-muted hover:text-cyan hover:underline"
+            >
+              {point.link.label}
+              <ArrowUpRight size={12} aria-hidden />
+            </a>
+          )}
         </li>
       ))}
     </ul>

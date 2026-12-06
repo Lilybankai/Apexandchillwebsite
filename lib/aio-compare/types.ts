@@ -23,6 +23,8 @@ export type ComparePoint = {
   body: string;
   /** An Apex AIO topic page that covers this point in depth. */
   page?: AioPageKey;
+  /** The other tool's own page for this point. Outbound, so it's rendered nofollow. */
+  link?: CompareSource;
 };
 
 export type CompareSource = {

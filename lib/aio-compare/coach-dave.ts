@@ -85,6 +85,7 @@ export const COACH_DAVE: ComparePageData = {
     {
       title: "A setup for every car, ready",
       body: "Coach Dave says it covers every car in LMU, with safer and faster variants for race and qualifying. Apex AIO's community library won't always have something for every combination.",
+      link: { label: "Coach Dave LMU setups", url: "https://coachdaveacademy.com/lmu-setups/" },
     },
     {
       title: "Built by pros",

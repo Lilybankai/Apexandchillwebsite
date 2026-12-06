@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { AioFaq } from "@/components/aio/AioFaq";
 import { AioPageHero } from "@/components/aio/AioPageHero";
 import { AioTrialCta } from "@/components/aio/AioTrialCta";
@@ -25,6 +25,8 @@ type Tool = {
   /** Spotter, overlays, setups, pit wall, voice questions. */
   has: [boolean, boolean, boolean, boolean, boolean];
   href?: string;
+  /** The tool's own page for what it's best at. Outbound, so it's nofollow like our source links. */
+  bestAtUrl?: string;
 };
 
 /**
@@ -65,6 +67,7 @@ const TOOLS: Tool[] = [
     price: "From £11.99/mo (UK)",
     has: [false, false, true, false, false],
     href: "/coach-dave-alternative",
+    bestAtUrl: "https://coachdaveacademy.com/lmu-setups/",
   },
 ];
 
@@ -150,7 +153,21 @@ export default function LmuAppsComparedPage() {
                       <span className="text-cyan">{tool.name}</span>
                     )}
                   </th>
-                  <td className="px-4 py-4 align-top text-sm text-muted">{tool.bestAt}</td>
+                  <td className="px-4 py-4 align-top text-sm text-muted">
+                    {tool.bestAtUrl ? (
+                      <a
+                        href={tool.bestAtUrl}
+                        target="_blank"
+                        rel="noopener noreferrer nofollow"
+                        className="inline-flex items-baseline gap-1.5 underline decoration-line underline-offset-4 hover:text-cyan"
+                      >
+                        {tool.bestAt}
+                        <ArrowUpRight size={12} aria-hidden className="shrink-0" />
+                      </a>
+                    ) : (
+                      tool.bestAt
+                    )}
+                  </td>
                   {tool.has.map((yes, i) => (
                     <td key={COLUMNS[i]} className="px-2 py-4 text-center align-top font-mono text-xs uppercase">
                       {yes ? <span className="text-success">Yes</span> : <span className="text-subtle">No</span>}

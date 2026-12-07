@@ -14,7 +14,8 @@ export type AioPageKey =
   | "setups"
   | "pit-wall"
   | "telemetry"
-  | "incident-review";
+  | "incident-review"
+  | "changelog";
 
 export type AioPage = {
   key: AioPageKey;
@@ -93,6 +94,17 @@ export const AIO_PAGES: readonly AioPage[] = [
     description:
       "Review every LMU race incident: contacts graded light or heavy, track limits, penalties and damage on a timeline, each a click from the game's replay.",
     breadcrumb: "LMU Incident Review",
+  },
+  {
+    key: "changelog",
+    // Brand in the slug and title: people looking for release notes search
+    // for the app by name, and "LMU changelog" would read as the game's.
+    path: "/apex-aio-changelog",
+    navLabel: "Changelog",
+    title: "Apex AIO Changelog: Le Mans Ultimate App Updates",
+    description:
+      "Every stable Apex AIO release for Le Mans Ultimate, newest first: what was added, changed and fixed in each update of the app, from its release notes.",
+    breadcrumb: "Apex AIO Changelog",
   },
 ] as const;
 

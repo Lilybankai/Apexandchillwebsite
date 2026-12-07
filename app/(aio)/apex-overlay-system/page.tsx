@@ -128,8 +128,8 @@ export default async function ApexAioSystemPage() {
             <div className="lg:col-span-5">
               <p className="text-lg leading-relaxed text-muted">
                 {/* Each feature links to the page that ranks for it. */}
-                <Link href="/lmu-overlays" className={TOPIC_LINK}>LMU overlays</Link> for OBS and
-                over the sim, a voice <Link href="/lmu-race-engineer" className={TOPIC_LINK}>race engineer</Link>{" "}
+                <Link href="/lmu-overlays" className={TOPIC_LINK}>LMU overlays</Link> for OBS, over
+                the sim and <Link href="/lmu-vr-overlays" className={TOPIC_LINK}>in your VR headset</Link>, a voice <Link href="/lmu-race-engineer" className={TOPIC_LINK}>race engineer</Link>{" "}
                 on push-to-talk, <Link href="/lmu-setups" className={TOPIC_LINK}>setups</Link> tuned from
                 what you ask for, a live team <Link href="/lmu-pit-wall" className={TOPIC_LINK}>pit wall</Link>{" "}
                 on any device, and <Link href="/lmu-telemetry" className={TOPIC_LINK}>telemetry</Link>{" "}

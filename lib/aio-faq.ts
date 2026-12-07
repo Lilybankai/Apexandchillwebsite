@@ -104,7 +104,7 @@ export const AIO_FAQ: readonly AioFaqItem[] = [
   {
     q: "What's included in the free trial?",
     page: "overview",
-    a: `Everything. The ${TRIAL_DAYS}-day trial is the full system: every widget, the race engineer, setup optimiser, team pit wall, StreamBot, leaderboards and both overlay destinations. You add a card at signup through Stripe's hosted checkout (the app never sees it), but nothing is charged until the trial ends. Cancel from the in-app subscription card before then and you pay nothing.`,
+    a: `Everything. The ${TRIAL_DAYS}-day trial is the full system: every widget, the race engineer, setup optimiser, team pit wall, StreamBot, leaderboards, both overlay destinations and VR headset panels. You add a card at signup through Stripe's hosted checkout (the app never sees it), but nothing is charged until the trial ends. Cancel from the in-app subscription card before then and you pay nothing.`,
   },
   {
     q: "Does Apex AIO work offline?",

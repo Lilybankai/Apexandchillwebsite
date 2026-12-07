@@ -121,6 +121,8 @@ export const AIO_METADATA: Metadata = {
     "LMU telemetry overlay",
     "LMU OBS overlay",
     "Le Mans Ultimate HUD",
+    "LMU VR overlay",
+    "Le Mans Ultimate VR HUD",
     "LMU MFD overlay",
     "LMU reference lap times",
     "LMU setup editor",
@@ -192,6 +194,7 @@ export function buildAioSoftwareJsonLd(release: AioRelease = AIO_FALLBACK_RELEAS
     description: DESCRIPTION,
     featureList: [
       "20 telemetry overlays for OBS and in-game use",
+      "VR headset panels for Le Mans Ultimate through SteamVR, each fixed in the cockpit",
       "Push-to-talk voice race engineer",
       "Live LMU setup editor with intent-based race engineer optimisation",
       "Team engineering pit wall with live strategy and telemetry relay",

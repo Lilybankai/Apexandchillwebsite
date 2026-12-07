@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import {
@@ -341,6 +342,21 @@ export default function LmuOverlaysPage() {
             ))}
           </dl>
         </div>
+
+        {/* A third place for the same widgets: the headset has its own page. */}
+        <Link
+          href="/lmu-vr-overlays"
+          className="group mt-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border border-line bg-surface/40 px-5 py-4 transition-colors hover:border-cyan/60"
+        >
+          <span className="text-ink">
+            <span className="mr-3 font-mono text-[10px] uppercase tracking-[0.24em] text-cyan">VR headset</span>
+            Race in VR? The same widgets go in your headset, each on its own panel fixed in the cockpit.
+          </span>
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.18em] text-cyan">
+            LMU VR overlays
+            <ArrowRight size={14} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
+          </span>
+        </Link>
       </section>
 
       {/* ── 04 MFD teardown ───────────────────────────────────────────────── */}

@@ -6,7 +6,6 @@ import { AioRelatedPages } from "@/components/aio/AioRelatedPages";
 import { AioTrialCta } from "@/components/aio/AioTrialCta";
 import { JsonLd } from "@/components/aio/JsonLd";
 import { SectionHeading } from "@/components/aio/SectionHeading";
-import { VrCockpitMock } from "@/components/aio/vr/VrScene";
 import { VrStudio } from "@/components/aio/vr/VrStudio";
 import { VR_LABELS, VR_WIDGET_IDS } from "@/components/aio/vr/vrData";
 import { AIO_PRODUCT } from "@/lib/aio";
@@ -178,9 +177,6 @@ export default function LmuVrOverlaysPage() {
           { value: "0", label: "Injected into LMU" },
         ]}
         points={["Every widget its own panel", "Fixed in the cockpit, not your head", "The MFD on your wheel buttons"]}
-        visualCaption="VR · Headset view"
-        visualMeta="Illustration"
-        visual={<VrCockpitMock />}
       />
 
       {/* 01 · What it is: prose on the left, the facts as a spec sheet on the right */}
@@ -232,14 +228,14 @@ export default function LmuVrOverlaysPage() {
         </div>
       </section>
 
-      {/* 02 · The VR tab, working, beside the view it drives */}
+      {/* 02 · The VR tab, working */}
       <section id="vr-tab" className="scroll-mt-36 border-y border-line bg-surface/30 py-20">
         <div className="container-rail">
           <SectionHeading
             index="02"
             label="VR tab · Working copy"
             title="Place every VR panel from one tab"
-            lead="Switch widgets on, pick one under Adjust and move it. In the app the headset follows as you drag, so the easiest way is to set it up with the headset on. Try it below: this is a working copy of the tab, beside a drawing of the view it puts panels in."
+            lead="Switch widgets on, pick one under Adjust and move it. In the app the headset follows as you drag, so the easiest way is to set it up with the headset on. Try it below: this is a working copy of the tab."
           />
 
           <VrStudio />

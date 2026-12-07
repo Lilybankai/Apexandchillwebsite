@@ -28,6 +28,13 @@ export type AioPage = {
   description: string;
   /** Breadcrumb name — what the page is, in the words people search. */
   breadcrumb: string;
+  /**
+   * False for a page that is about the app rather than a part of it (the
+   * changelog): it stays out of the numbered product bar and the "Also in
+   * Apex AIO" list, which are the feature tour, but is still in the footer
+   * and the sitemap. Nine items no longer fit the bar at desktop width.
+   */
+  feature?: false;
 };
 
 export const AIO_PAGES: readonly AioPage[] = [
@@ -116,8 +123,12 @@ export const AIO_PAGES: readonly AioPage[] = [
     description:
       "Every stable Apex AIO release for Le Mans Ultimate, newest first: what was added, changed and fixed in each update of the app, from its release notes.",
     breadcrumb: "Apex AIO Changelog",
+    feature: false,
   },
 ] as const;
+
+/** The pages that make up the product tour: the bar and "Also in Apex AIO". */
+export const AIO_FEATURE_PAGES: readonly AioPage[] = AIO_PAGES.filter((p) => p.feature !== false);
 
 export function getAioPage(key: AioPageKey): AioPage {
   const page = AIO_PAGES.find((p) => p.key === key);

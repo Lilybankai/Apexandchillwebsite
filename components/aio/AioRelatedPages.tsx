@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SectionHeading } from "@/components/aio/SectionHeading";
-import { AIO_PAGES, type AioPageKey } from "@/lib/aio-pages";
+import { AIO_FEATURE_PAGES, type AioPageKey } from "@/lib/aio-pages";
 
 /**
  * "The rest of the app": an index of every other Apex AIO page. Every topic
@@ -13,7 +13,7 @@ import { AIO_PAGES, type AioPageKey } from "@/lib/aio-pages";
  * listed from.
  */
 export function AioRelatedPages({ current }: { current: AioPageKey }) {
-  const others = AIO_PAGES.map((page, i) => ({ page, number: String(i + 1).padStart(2, "0") })).filter(
+  const others = AIO_FEATURE_PAGES.map((page, i) => ({ page, number: String(i + 1).padStart(2, "0") })).filter(
     ({ page }) => page.key !== current,
   );
   return (

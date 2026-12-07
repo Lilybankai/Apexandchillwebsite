@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronRight, Download } from "lucide-react";
 import { AIO_PRODUCT } from "@/lib/aio";
-import { AIO_PAGES } from "@/lib/aio-pages";
+import { AIO_FEATURE_PAGES, AIO_PAGES } from "@/lib/aio-pages";
 import { cn } from "@/lib/utils";
 
 /**
@@ -95,7 +95,7 @@ export function AioProductBar() {
             style={{ maskImage: fade, WebkitMaskImage: fade }}
             className="relative -mx-2 flex min-w-0 flex-1 items-stretch overflow-x-auto px-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            {AIO_PAGES.map((page, i) => {
+            {AIO_FEATURE_PAGES.map((page, i) => {
               const active = pathname === page.path;
               return (
                 <Link

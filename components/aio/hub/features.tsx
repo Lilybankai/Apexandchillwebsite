@@ -18,7 +18,7 @@ import { getAioPage, type AioPageKey } from "@/lib/aio-pages";
  * of the same id. So the id-bearing mocks stay out of this list: the track
  * map and speedo are in the hero's broadcast frame and the radar is in the
  * stint story. The Review mock (id `rvRoad`) appears here and nowhere else on
- * the hub.
+ * the hub. The VR cockpit takes its ids from useId, so it is safe anywhere.
  */
 export type HubFeature = {
   /** Also the URL fragment: /apex-overlay-system#feature-<id> opens this tab. */
@@ -79,6 +79,22 @@ const SOURCES: FeatureSource[] = [
       </InFrame>
     ),
     page: "overlays",
+  },
+  {
+    id: "vr",
+    label: "VR headset",
+    tag: "SteamVR",
+    title: "LMU VR overlays, fixed in the cockpit",
+    summary:
+      "Your widgets inside the headset, each on its own panel, fixed in the cockpit where you put it rather than following your head. SteamVR draws the panels from outside the game, the way fpsVR draws its panels, so nothing is injected into LMU.",
+    specs: [
+      ["Panels", "One per widget, placed by distance, height and side in 1 cm and 1° steps"],
+      ["MFD", "Driven by your wheel's pit-menu buttons; hides itself after 3 to 20 s"],
+      ["Needs", "SteamVR, with LMU started on its SteamVR launch option"],
+    ],
+    note: "SteamVR draws panels over the game, hands included, so place them clear of the wheel or fade them.",
+    visual: <LazyVisual id="vr-cockpit" />,
+    page: "vr",
   },
   {
     id: "race-engineer",

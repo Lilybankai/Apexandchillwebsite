@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { AIO_PAGES } from "@/lib/aio-pages";
+import { getLatestAioChangelogRelease } from "@/lib/aio-changelog";
+import { AIO_PAGES, getAioPage } from "@/lib/aio-pages";
 import { COMPARE_INDEX, COMPARE_PAGES } from "@/lib/aio-compare";
 import { BUILD_TIME, SITE_URL } from "@/lib/site";
 import { loadMergedCatalog } from "@/lib/merch/store";
@@ -19,7 +20,8 @@ const STATIC_ROUTES: { path: string; changeFrequency: MetadataRoute.Sitemap[numb
   { path: "/standings", changeFrequency: "daily", priority: 0.9 },
   ...AIO_PAGES.map((page) => ({
     path: page.path,
-    changeFrequency: "monthly" as const,
+    // The changelog gains an entry with every stable release.
+    changeFrequency: page.key === "changelog" ? ("weekly" as const) : ("monthly" as const),
     priority: page.key === "overview" ? 0.9 : 0.8,
   })),
   { path: "/lmu-livery-studio", changeFrequency: "monthly", priority: 0.9 },
@@ -53,11 +55,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // round raced / replay published; everything else changes only on deploy.
   // The data clients never throw — they degrade to sample data, which the
   // freshness helpers ignore — so this can't break the sitemap.
-  const [gt7, lmu, thu, replays] = await Promise.all([
+  const [gt7, lmu, thu, replays, latestRelease] = await Promise.all([
     fetchGt7Schedule(),
     fetchLmuSchedule(),
     isThursdayConfigured() ? fetchThursdaySchedule() : Promise.resolve(undefined),
     fetchReplays(6), // same request the home page makes, so it shares its cache
+    getLatestAioChangelogRelease(), // same cached list the changelog page reads; null on failure
   ]);
   const lastRaced = latestCompletedRoundDate({ GT7: gt7, LMU: lmu, THU: thu });
   const lastReplay = newestReplayDate(replays);
@@ -66,6 +69,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/schedule": lastRaced,
     "/replays": lastReplay,
     "/": latest(lastRaced, lastReplay),
+    [getAioPage("changelog").path]: latestRelease?.publishedAt ?? null,
   };
 
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((r) => ({

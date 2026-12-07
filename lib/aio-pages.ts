@@ -10,11 +10,13 @@
 export type AioPageKey =
   | "overview"
   | "overlays"
+  | "vr"
   | "race-engineer"
   | "setups"
   | "pit-wall"
   | "telemetry"
-  | "incident-review";
+  | "incident-review"
+  | "changelog";
 
 export type AioPage = {
   key: AioPageKey;
@@ -26,6 +28,13 @@ export type AioPage = {
   description: string;
   /** Breadcrumb name — what the page is, in the words people search. */
   breadcrumb: string;
+  /**
+   * False for a page that is about the app rather than a part of it (the
+   * changelog): it stays out of the numbered product bar and the "Also in
+   * Apex AIO" list, which are the feature tour, but is still in the footer
+   * and the sitemap. Nine items no longer fit the bar at desktop width.
+   */
+  feature?: false;
 };
 
 export const AIO_PAGES: readonly AioPage[] = [
@@ -48,6 +57,16 @@ export const AIO_PAGES: readonly AioPage[] = [
     description:
       "20 lightweight Le Mans Ultimate overlays for OBS or in-game: standings, relative, radar, 3D track map, fuel, track limits and a working MFD.",
     breadcrumb: "LMU Overlays",
+  },
+  {
+    key: "vr",
+    path: "/lmu-vr-overlays",
+    navLabel: "VR",
+    // "LMU VR overlay" is the search; "VR HUD" is how sim racers say it.
+    title: "LMU VR Overlays: Le Mans Ultimate VR HUD for SteamVR | Apex AIO",
+    description:
+      "Your Le Mans Ultimate overlays inside the headset: speedo, relative, standings, fuel, track map and the MFD, each a panel fixed in the cockpit. Via SteamVR.",
+    breadcrumb: "LMU VR Overlays",
   },
   {
     key: "race-engineer",
@@ -94,7 +113,22 @@ export const AIO_PAGES: readonly AioPage[] = [
       "Review every LMU race incident: contacts graded light or heavy, track limits, penalties and damage on a timeline, each a click from the game's replay.",
     breadcrumb: "LMU Incident Review",
   },
+  {
+    key: "changelog",
+    // Brand in the slug and title: people looking for release notes search
+    // for the app by name, and "LMU changelog" would read as the game's.
+    path: "/apex-aio-changelog",
+    navLabel: "Changelog",
+    title: "Apex AIO Changelog: Le Mans Ultimate App Updates",
+    description:
+      "Every stable Apex AIO release for Le Mans Ultimate, newest first: what was added, changed and fixed in each update of the app, from its release notes.",
+    breadcrumb: "Apex AIO Changelog",
+    feature: false,
+  },
 ] as const;
+
+/** The pages that make up the product tour: the bar and "Also in Apex AIO". */
+export const AIO_FEATURE_PAGES: readonly AioPage[] = AIO_PAGES.filter((p) => p.feature !== false);
 
 export function getAioPage(key: AioPageKey): AioPage {
   const page = AIO_PAGES.find((p) => p.key === key);

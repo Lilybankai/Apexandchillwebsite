@@ -80,7 +80,7 @@ export const RACELAB: ComparePageData = {
     },
     {
       feature: "VR",
-      apex: { v: "no", note: "Not offered." },
+      apex: { v: "yes", note: "Since 1.3.20. Each widget its own panel, fixed in the cockpit, through SteamVR." },
       them: { v: "yes", note: "RaceLab VR on the Pro plan. LMU is listed as supported." },
     },
     {
@@ -98,10 +98,6 @@ export const RACELAB: ComparePageData = {
     {
       title: "A free tier",
       body: "RaceLab Basic is free for good, with standings, relative, radar and a fuel calculator. Apex AIO has a 7-day trial and then it's paid.",
-    },
-    {
-      title: "VR",
-      body: "If you race in a headset, RaceLab VR is the answer and Apex AIO isn't. It's on the Pro plan.",
     },
     {
       title: "More sims",
@@ -141,7 +137,6 @@ export const RACELAB: ComparePageData = {
   ],
   whoFor: {
     stay: [
-      "You race in VR",
       "You split your time between iRacing, ACC and LMU",
       "You want overlays and nothing else, and the free tier covers you",
       "You love building custom layouts",
@@ -164,7 +159,7 @@ export const RACELAB: ComparePageData = {
     },
     {
       q: "Does Apex AIO support VR like RaceLab?",
-      a: "No. If you race LMU in a headset, RaceLab VR is the better fit today. Apex AIO's overlays go into OBS or over the sim on a monitor setup, including triple screens.",
+      a: "Yes, since version 1.3.20 in December 2026. Apex AIO puts each widget on its own panel in the headset, fixed in the cockpit where you place it, and the LMU pit menu works there from your wheel buttons. It needs SteamVR, with LMU started through its SteamVR launch option. RaceLab VR is on RaceLab's Pro plan.",
     },
     {
       q: "Can I move from RaceLab to Apex AIO without losing my overlays?",

@@ -10,6 +10,7 @@
 export type AioPageKey =
   | "overview"
   | "overlays"
+  | "vr"
   | "race-engineer"
   | "setups"
   | "pit-wall"
@@ -48,6 +49,16 @@ export const AIO_PAGES: readonly AioPage[] = [
     description:
       "20 lightweight Le Mans Ultimate overlays for OBS or in-game: standings, relative, radar, 3D track map, fuel, track limits and a working MFD.",
     breadcrumb: "LMU Overlays",
+  },
+  {
+    key: "vr",
+    path: "/lmu-vr-overlays",
+    navLabel: "VR",
+    // "LMU VR overlay" is the search; "VR HUD" is how sim racers say it.
+    title: "LMU VR Overlays: Le Mans Ultimate VR HUD for SteamVR | Apex AIO",
+    description:
+      "Your Le Mans Ultimate overlays inside the headset: speedo, relative, standings, fuel, track map and the MFD, each a panel fixed in the cockpit. Via SteamVR.",
+    breadcrumb: "LMU VR Overlays",
   },
   {
     key: "race-engineer",

@@ -36,3 +36,13 @@ export function formatUkDate(iso: string): string {
     timeZone: "Europe/London",
   }).format(new Date(iso));
 }
+
+/** "7 Dec 2026" — for compact lines where the long form would wrap. */
+export function formatShortUkDate(iso: string): string {
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "Europe/London",
+  }).format(new Date(iso));
+}

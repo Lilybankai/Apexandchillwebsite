@@ -166,10 +166,13 @@ async function fetchStableReleases(): Promise<AioChangelogRelease[]> {
 }
 
 /**
- * The stable releases, cached for {@link AIO_CHANGELOG_TTL_SECONDS}. The key
- * carries a version: bump it if the cached shape changes.
+ * The stable releases, cached for {@link AIO_CHANGELOG_TTL_SECONDS}. Next.js
+ * puts the cached function's source in the key and in its "revalidating
+ * cache" error log, so it gets a one-line wrapper rather than the loader
+ * itself. That also means the key does not follow the loader's code: bump the
+ * version part if the cached shape changes.
  */
-const loadStableReleases = unstable_cache(fetchStableReleases, ["aio-changelog", "v1"], {
+const loadStableReleases = unstable_cache(async () => fetchStableReleases(), ["aio-changelog", "v1"], {
   revalidate: AIO_CHANGELOG_TTL_SECONDS,
   tags: ["aio-changelog"],
 });

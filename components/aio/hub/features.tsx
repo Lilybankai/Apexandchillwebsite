@@ -93,7 +93,7 @@ const SOURCES: FeatureSource[] = [
       ["Needs", "SteamVR, with LMU started on its SteamVR launch option"],
     ],
     note: "SteamVR draws panels over the game, hands included, so place them clear of the wheel or fade them.",
-    visual: <LazyVisual id="vr-cockpit" />,
+    visual: <LazyVisual id="vr-tab" />,
     page: "vr",
   },
   {

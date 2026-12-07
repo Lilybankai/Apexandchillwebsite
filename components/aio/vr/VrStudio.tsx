@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { GraduationCap, SlidersHorizontal } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { MINI_MFD_ROWS, MINI_MFD_START, VrScene, type MiniMfdState } from "@/components/aio/vr/VrScene";
 import {
   VR_LABELS,
   VR_MFD_BINDINGS,
@@ -20,15 +19,14 @@ import {
 /**
  * The VR tab, rebuilt from the `data-view="vr"` markup in the app's
  * `electron/control-panel/index.html` and the `.card--vr` rules in
- * `hub.css`, beside a headset view that follows it.
+ * `hub.css`.
  *
  * It works the way the tab does, as far as a web page can: the master switch
  * shows and hides everything under it, the widget chips put panels in and
  * take them out, Adjust lists only what is switched on, the sliders and their
  * − / + buttons move the picked panel one centimetre or one degree at a time,
- * and Reset puts it back where the app first puts it. The MFD comes up on the
- * pit-menu buttons and hides itself after the time picked in its card.
- * Nothing talks to a headset.
+ * and Reset puts it back where the app first puts it. Nothing talks to a
+ * headset, and there is deliberately no drawing of the headset view.
  *
  * Colours are the control panel's own tokens (`control-panel.css :root`).
  */
@@ -57,19 +55,9 @@ export function VrStudio() {
   const [layout, setLayout] = useState<VrLayout>(vrDefaultLayout);
   const [adjustId, setAdjustId] = useState<VrWidgetId | null>("speedo");
   const [hideAfter, setHideAfter] = useState<number>(VR_MFD_HIDE[0]);
-  const [mfd, setMfd] = useState<MiniMfdState>(MINI_MFD_START);
-  /** Seconds left before the headset MFD hides itself; 0 = hidden. */
-  const [mfdLeft, setMfdLeft] = useState(0);
 
   const on = VR_WIDGET_IDS.filter((id) => layout[id].on);
   const picked = adjustId && layout[adjustId].on ? adjustId : (on[0] ?? null);
-
-  // The countdown. The panel stays up while it is the one being placed.
-  useEffect(() => {
-    if (mfdLeft <= 0) return;
-    const t = window.setTimeout(() => setMfdLeft((s) => s - 1), 1000);
-    return () => window.clearTimeout(t);
-  }, [mfdLeft]);
 
   const setField = (id: VrWidgetId, key: keyof VrPlacement, value: number | boolean) =>
     setLayout((l) => ({ ...l, [id]: { ...l[id], [key]: value } }));
@@ -78,80 +66,15 @@ export function VrStudio() {
     const next = !layout[id].on;
     setField(id, "on", next);
     if (next) setAdjustId(id);
-    if (id === "mfd" && next) setMfdLeft(hideAfter);
   };
-
-  const press = (key: "up" | "down" | "inc" | "dec") => {
-    if (!layout.mfd.on) return;
-    setMfd((m) => {
-      if (key === "up") return { ...m, row: (m.row + MINI_MFD_ROWS.length - 1) % MINI_MFD_ROWS.length };
-      if (key === "down") return { ...m, row: (m.row + 1) % MINI_MFD_ROWS.length };
-      const picks = [...m.picks];
-      const max = MINI_MFD_ROWS[m.row].values.length - 1;
-      picks[m.row] = clamp(picks[m.row] + (key === "inc" ? 1 : -1), 0, max);
-      return { ...m, picks };
-    });
-    setMfdLeft(hideAfter);
-  };
-
-  const mfdHidden = !(picked === "mfd" || mfdLeft > 0);
 
   const status = enabled ? "In your headset." : "Off.";
 
   return (
-    <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
-      {/* The headset view */}
-      <figure className="min-w-0 lg:sticky lg:top-36 lg:order-2 lg:col-span-6">
-        <div className="overflow-hidden border border-line bg-base/80">
-          <figcaption className="flex items-center justify-between border-b border-line px-4 py-2 font-mono text-[10px] uppercase tracking-[0.24em] text-subtle">
-            <span>Headset view</span>
-            <span className={enabled ? "text-cyan" : undefined}>{enabled ? `${on.length} panels` : "VR off"}</span>
-          </figcaption>
-          <VrScene layout={enabled ? layout : offLayout(layout)} mfd={mfd} hideMfd={mfdHidden} />
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-4 py-3">
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-subtle">Pit menu buttons</span>
-              {(
-                [
-                  ["up", "▲", "Previous row"],
-                  ["down", "▼", "Next row"],
-                  ["inc", "+", "Raise selected value"],
-                  ["dec", "−", "Lower selected value"],
-                ] as const
-              ).map(([key, glyph, label]) => (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => press(key)}
-                  disabled={!enabled || !layout.mfd.on}
-                  aria-label={label}
-                  title={label}
-                  className="grid h-7 w-7 place-items-center rounded border border-line bg-surface font-mono text-sm text-ink transition-colors hover:border-cyan disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  {glyph}
-                </button>
-              ))}
-            </div>
-            <p className="font-mono text-[11px] text-muted" aria-live="polite">
-              {!enabled || !layout.mfd.on
-                ? "Switch MFD on to try them"
-                : picked === "mfd"
-                  ? "MFD up while you place it"
-                  : mfdLeft > 0
-                    ? `MFD hides in ${mfdLeft} s`
-                    : "MFD hidden · press a button"}
-            </p>
-          </div>
-        </div>
-        <p className="mt-3 text-xs text-subtle">
-          An illustration of the view, not a screenshot. The cockpit is drawn for this page; the panels
-          go where the app&apos;s own numbers put them.
-        </p>
-      </figure>
-
+    <div className="mx-auto max-w-4xl">
       {/* The tab */}
       <div
-        className="min-w-0 overflow-hidden rounded-[10px] border lg:order-1 lg:col-span-6"
+        className="min-w-0 overflow-hidden rounded-[10px] border"
         style={{ background: C.bg, borderColor: C.line, color: C.text }}
       >
         <div className="flex flex-wrap items-start justify-between gap-3 px-5 pb-3 pt-5">
@@ -386,11 +309,6 @@ export function VrStudio() {
       </div>
     </div>
   );
-}
-
-/** With the switch off, nothing is in the headset. */
-function offLayout(layout: VrLayout): VrLayout {
-  return Object.fromEntries(VR_WIDGET_IDS.map((id) => [id, { ...layout[id], on: false }])) as VrLayout;
 }
 
 function Nudge({ label, onClick, children }: { label: string; onClick: () => void; children: string }) {

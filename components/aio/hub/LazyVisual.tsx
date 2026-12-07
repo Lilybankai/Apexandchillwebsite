@@ -32,7 +32,7 @@ const LOADERS = {
     import("@/components/overlay/SetupOptimiserMock").then((m) => m.SetupOptimiserMock),
   "team-pit-wall": () => import("@/components/overlay/TeamPitWallMock").then((m) => m.TeamPitWallMock),
   "review-lap": () => import("@/components/overlay/ReviewMocks").then((m) => m.ReviewLapMock),
-  "vr-cockpit": () => import("@/components/aio/vr/VrScene").then((m) => m.VrCockpitMock),
+  "vr-tab": () => import("@/components/aio/vr/VrStudio").then((m) => m.VrStudio),
   "race-log": () =>
     import("@/components/overlay/RaceLogMock").then(({ RaceLogMock }) =>
       function RaceLogIncidents() {

@@ -19,8 +19,11 @@ import { HubReviews } from "@/components/aio/hub/HubReviews";
 import { ProofStrip } from "@/components/aio/hub/ProofStrip";
 import { HUB_FEATURES } from "@/components/aio/hub/features";
 import { AIO_PRODUCT } from "@/lib/aio";
+import { getLatestAioChangelogRelease } from "@/lib/aio-changelog";
 import { getAioFaq } from "@/lib/aio-faq";
+import { getAioPage } from "@/lib/aio-pages";
 import { AIO_RELEASE_TTL_SECONDS, getLatestAioRelease } from "@/lib/aio-release";
+import { formatShortUkDate } from "@/lib/freshness";
 import {
   AIO_BREADCRUMB_JSON_LD,
   AIO_METADATA,
@@ -78,7 +81,9 @@ const TOPIC_LINK =
  */
 export default async function ApexAioSystemPage() {
   // The newest published release, or the pinned fallback if GitHub is unreachable.
-  const release = await getLatestAioRelease();
+  // `notes` is the newest stable release with notes, for the "What's new"
+  // link. Null when GitHub can't be read, and the link simply isn't drawn.
+  const [release, notes] = await Promise.all([getLatestAioRelease(), getLatestAioChangelogRelease()]);
   const { version: APP_VERSION, installerFilename: INSTALLER_FILENAME } = release;
 
   const heroFacts = [
@@ -160,6 +165,17 @@ export default async function ApexAioSystemPage() {
                 {fact}
               </li>
             ))}
+            {notes && (
+              <li className="border-l border-line pl-4 pr-4">
+                <Link
+                  href={getAioPage("changelog").path}
+                  className="text-cyan hover:underline"
+                >
+                  What&apos;s new in v{notes.version} · {formatShortUkDate(notes.publishedAt)}
+                  <ArrowRight size={13} aria-hidden className="ml-1.5 inline-block align-[-2px]" />
+                </Link>
+              </li>
+            )}
           </ul>
         </div>
 

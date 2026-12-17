@@ -85,6 +85,10 @@ const PAGE_FAQ = [
     q: "Can I keep different force feedback settings for different cars?",
     a: "Auto strength and the understeer and oversteer points are learned per car by themselves, and steering lock follows the car's class. For everything else, save named profiles. Tag one to Le Mans Ultimate and it goes on the wheel when LMU starts, with a notice in game. The profile in use keeps every change as you make it.",
   },
+  {
+    q: "Will it get in the way of my other sims or my wheel's own software?",
+    a: "No. Apex only holds your wheel while Le Mans Ultimate is running. Close LMU and it lets go, so other sims use their own force feedback and your wheel's software can change its settings, with no switch to flip. Start LMU again and Apex picks the wheel back up within about a second.",
+  },
 ];
 
 export default function LmuForceFeedbackPage() {

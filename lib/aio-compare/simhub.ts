@@ -65,17 +65,17 @@ export const SIMHUB: ComparePageData = {
     },
     {
       feature: "Bass shakers, wind, motion",
-      apex: { v: "no", note: "Not something Apex AIO does." },
+      apex: { v: "partly", note: "Bass shakers and pedal shakers from live telemetry. No wind or motion." },
       them: { v: "yes", note: "ShakeIt for shakers and wind. Motion is a paid add-on." },
     },
     {
       feature: "LEDs, Arduino, button boxes",
-      apex: { v: "partly", note: "MFD rows can be driven from wheel buttons, a Stream Deck or hotkeys. No LED or Arduino output." },
+      apex: { v: "partly", note: "Rev lights on MOZA and Fanatec rims and SimHub-firmware light bars. MFD rows from wheel buttons, a Stream Deck or hotkeys. No displays or gauges." },
       them: { v: "yes", note: "LEDs, displays, gauges, button boxes, wheels and a Stream Deck editor." },
     },
     {
       feature: "Other games",
-      apex: { v: "partly", note: "LMU fully. rFactor 2 for the core widgets." },
+      apex: { v: "partly", note: "LMU and RaceRoom. rFactor 2 for the core widgets." },
       them: { v: "yes", note: "80+ games across racing and more." },
     },
     {
@@ -87,7 +87,7 @@ export const SIMHUB: ComparePageData = {
   theyDoBetter: [
     {
       title: "Hardware, by a long way",
-      body: "Bass shakers, wind, motion, LEDs, Arduino builds, gauges, wheels and button boxes. SimHub claims 200+ supported devices and adds more nearly every release. Apex AIO doesn't drive hardware at all.",
+      body: "Bass shakers, wind, motion, LEDs, Arduino builds, gauges, wheels and button boxes. SimHub claims 200+ supported devices and adds more nearly every release. Apex AIO drives a few kinds: rev lights, light bars, bass shakers and pedal shakers.",
     },
     {
       title: "You can build anything",
@@ -95,7 +95,7 @@ export const SIMHUB: ComparePageData = {
     },
     {
       title: "Every sim you own",
-      body: "SimHub covers 80+ games. If you race iRacing on Tuesday and LMU on Thursday, one SimHub setup follows you. Apex AIO is about LMU, with partial rFactor 2 support.",
+      body: "SimHub covers 80+ games. If you race iRacing on Tuesday and LMU on Thursday, one SimHub setup follows you. Apex AIO covers LMU and RaceRoom, with partial rFactor 2 support.",
     },
     {
       title: "No subscription",
@@ -133,6 +133,7 @@ export const SIMHUB: ComparePageData = {
     title: "Running SimHub and Apex AIO together",
     body: [
       "This is the setup we'd suggest. SimHub keeps running your shakers, LEDs and wheel display. Apex AIO handles the overlays, the radio, setups and the pit wall. They read LMU independently, so neither has to be set up around the other.",
+      "If you'd rather Apex ran your rev lights or shakers, give each device to one app only: a light bar can only talk to one program at a time, so close SimHub before Apex takes it.",
       "If you already use a SimHub overlay you love, keep it and turn off the matching Apex widget. Each Apex widget can be switched on or off on its own, for OBS and in-game separately.",
     ],
   },
@@ -153,7 +154,7 @@ export const SIMHUB: ComparePageData = {
   faq: [
     {
       q: "Is Apex AIO a replacement for SimHub?",
-      a: "Not for hardware. SimHub drives bass shakers, LEDs, wind, motion and button boxes, and Apex AIO doesn't do any of that. Apex AIO replaces the software side for LMU: overlays, a voice race engineer, setups, a team pit wall and lap review. You can run both.",
+      a: "Mostly not for hardware. SimHub drives bass shakers, LEDs, wind, motion, displays and button boxes. Apex AIO's Peripherals tab covers part of that, with rev lights on MOZA and Fanatec rims, SimHub-firmware light bars, bass shakers and pedal shakers, but not wind, motion or dashboards. Apex AIO replaces the software side for LMU: overlays, a voice race engineer, setups, a team pit wall and lap review. You can run both.",
     },
     {
       q: "Can I run SimHub and Apex AIO at the same time?",

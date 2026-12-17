@@ -2,7 +2,8 @@ import Link from "next/link";
 import { MessageCircle, Youtube, Twitch, HeartHandshake, Mail } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { ApexChevron } from "@/components/ui/Logo";
-import { AIO_PAGES } from "@/lib/aio-pages";
+import { AIO_NAV } from "@/lib/aio-nav";
+import { getAioPage, type AioPageKey } from "@/lib/aio-pages";
 import { COMPARE_INDEX } from "@/lib/aio-compare";
 
 const DISCORD_URL = "https://discord.gg/MBew2Bb2hj";
@@ -19,6 +20,14 @@ const COMMUNITY_STATS = [
   { value: "100+", label: "Races" },
 ] as const;
 
+/** Every Apex AIO page once: the hub, the menus in order, then the changelog. */
+function footerAioKeys(): AioPageKey[] {
+  const keys: AioPageKey[] = ["overview"];
+  for (const group of AIO_NAV) for (const key of group.pages) if (!keys.includes(key)) keys.push(key);
+  keys.push("changelog");
+  return keys;
+}
+
 const FOOTER_NAV = {
   Racing: [
     { href: "/standings", label: "Standings" },
@@ -28,12 +37,13 @@ const FOOTER_NAV = {
     { href: "/replays", label: "Replays" },
   ],
   // The Apex AIO topic pages — linked site-wide from here so they aren't only
-  // reachable from inside the product section.
+  // reachable from inside the product section. In the product bar's order:
+  // the hub, each menu's pages (once each), then the changelog.
   "Apex AIO": [
-    ...AIO_PAGES.map((page) => ({
-      href: page.path,
-      label: page.key === "overview" ? "Apex AIO System" : page.breadcrumb,
-    })),
+    ...footerAioKeys().map((key) => {
+      const page = getAioPage(key);
+      return { href: page.path, label: key === "overview" ? "Apex AIO System" : page.breadcrumb };
+    }),
     { href: "/lmu-livery-studio", label: "LMU Livery Studio" },
     { href: COMPARE_INDEX.path, label: "LMU Apps Compared" },
   ],

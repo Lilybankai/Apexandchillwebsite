@@ -54,7 +54,7 @@ const NAV_LINKS: readonly NavItem[] = [
       {
         href: "/apex-overlay-system",
         label: "Apex AIO System",
-        description: "LMU overlays, race engineer, setups + pit wall",
+        description: "LMU + RaceRoom overlays, race engineer, coaching + more",
         // The topic pages live in the product bar, not here — one entry keeps
         // the site header the same size however many pages the product has.
         activePaths: AIO_PAGES.map((p) => p.path),

@@ -101,7 +101,7 @@ export const RACELAB: ComparePageData = {
     },
     {
       title: "More sims",
-      body: "RaceLab covers iRacing in real depth (series data, iRating) plus ACC, rFactor 2, AMS2, F1 and RaceRoom. Apex AIO is about LMU.",
+      body: "RaceLab covers iRacing in real depth (series data, iRating) plus ACC, rFactor 2, AMS2, F1 and RaceRoom. Apex AIO covers LMU and RaceRoom.",
     },
     {
       title: "Customisation",

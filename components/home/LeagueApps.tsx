@@ -14,6 +14,10 @@ const AIO_LINKS: { key: AioPageKey; blurb: string }[] = [
   { key: "race-engineer", blurb: "Ask for gaps, fuel or pit windows on push-to-talk." },
   { key: "pit-wall", blurb: "A live endurance pit wall for the crew, in the app or a browser." },
   { key: "telemetry", blurb: "Every lap you've driven, your optimal lap and lap-vs-lap traces." },
+  { key: "training", blurb: "Training overlays: chase a faster lap with Ghost HUD and a brake cue." },
+  { key: "practice", blurb: "A practice coach: accuracy per corner, AI takeaways and cues on the radio." },
+  { key: "lap-coach", blurb: "Where the gap to a faster lap is, and which board laps are fair to chase." },
+  { key: "raceroom", blurb: "The same app in RaceRoom, with live ranked rating and reputation." },
 ];
 
 export function LeagueApps() {
@@ -21,10 +25,11 @@ export function LeagueApps() {
     <section className="container-rail py-20">
       <header className="mb-10 max-w-2xl">
         <span className="kicker mb-3">Built by the league</span>
-        <h2 className="text-4xl font-bold text-ink sm:text-5xl">Our Le Mans Ultimate apps</h2>
+        <h2 className="text-4xl font-bold text-ink sm:text-5xl">Our sim racing apps</h2>
         <p className="mt-4 text-muted">
           We race LMU every week, so we built the tools we wanted. Apex AIO is the all-in-one app we
-          built for LMU. LMU Livery Studio is free for everyone.
+          built for Le Mans Ultimate, and it now covers RaceRoom too. LMU Livery Studio is free for
+          everyone.
         </p>
       </header>
 

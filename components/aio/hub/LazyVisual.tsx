@@ -39,6 +39,22 @@ const LOADERS = {
         return <RaceLogMock variant="hero" />;
       },
     ),
+  "r3e-standings": () => import("@/components/aio/mocks/RaceRoomMocks").then((m) => m.R3eStandingsMock),
+  training: () =>
+    import("@/components/aio/mocks/TrainingMocks").then(({ BrakeCueMock, CornerAnalysisMock }) =>
+      function TrainingPair() {
+        return (
+          <div className="grid gap-4 md:grid-cols-2 md:items-start">
+            <BrakeCueMock />
+            <CornerAnalysisMock />
+          </div>
+        );
+      },
+    ),
+  "practice-tab": () => import("@/components/aio/mocks/PracticeMocks").then((m) => m.PracticeTabMock),
+  "review-coach": () => import("@/components/aio/mocks/LapCoachMocks").then((m) => m.ReviewCoachMock),
+  peripherals: () => import("@/components/aio/mocks/PeripheralsMocks").then((m) => m.RevLightEditorMock),
+  "wheel-tab": () => import("@/components/aio/mocks/WheelMock").then((m) => m.WheelTabMock),
 } as const;
 
 export type LazyVisualId = keyof typeof LOADERS;

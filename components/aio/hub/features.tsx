@@ -112,6 +112,22 @@ const SOURCES: FeatureSource[] = [
     page: "race-engineer",
   },
   {
+    id: "raceroom",
+    label: "RaceRoom",
+    tag: "Second sim",
+    title: "RaceRoom overlays, radio and ranked tools",
+    summary:
+      "Pick RaceRoom on the sim chooser and the overlays, the race engineer, the league leaderboards, race review and coaching all work in RaceRoom Racing Experience. In ranked races every driver's rating and reputation are on the standings, with the change you'd take home if it finished now.",
+    specs: [
+      ["Plugin", "None: Apex reads RaceRoom directly"],
+      ["Ranked", "RTG, R± and REP columns, and the Leaderboard Challenge's global board"],
+      ["Engineer", "Incident points against the limit, penalties with their reason, rating at the flag"],
+      ["Not in RaceRoom", "Setups, the team pit wall and force feedback"],
+    ],
+    visual: <LazyVisual id="r3e-standings" />,
+    page: "raceroom",
+  },
+  {
     id: "mfd",
     label: "Working MFD",
     tag: "LMU only",
@@ -204,6 +220,51 @@ const SOURCES: FeatureSource[] = [
     page: "incident-review",
   },
   {
+    id: "training",
+    label: "Training mode",
+    tag: "Ghost HUD",
+    title: "Sim racing training overlays: chase a faster lap",
+    summary:
+      "Switch to Training mode in practice and the race overlays step aside for the training ones. Ghost HUD draws the lap you're chasing on the road ahead, a brake cue lights before each braking point, and corner analysis tells you what each corner cost.",
+    specs: [
+      ["Chase", "Your best lap, or a leaderboard lap with a driven line"],
+      ["Widgets", "Ghost HUD, Brake Cue, Corner Analysis, Telemetry, Coach, Lap Strip, Focus"],
+      ["Runs in", "Practice and test days, LMU and RaceRoom"],
+    ],
+    visual: <LazyVisual id="training" />,
+    page: "training",
+  },
+  {
+    id: "practice",
+    label: "Practice coach",
+    tag: "AI coach",
+    title: "A practice coach, on screen and on the radio",
+    summary:
+      "The Practice tab scores every corner of every lap for braking, throttle, line and speed, gives you the AI coach's three takeaways and tracks your habits across sessions. Out on track, the live coach cues the corners costing you most.",
+    specs: [
+      ["Accuracy", "0 to 100, corner by corner, with the change since last time"],
+      ["AI coach", "Ranks and words what the app measured; never adds a number"],
+      ["Live coach", "Up to three corners, a cue before each, a debrief on the in-lap"],
+    ],
+    visual: <LazyVisual id="practice-tab" />,
+    page: "practice",
+  },
+  {
+    id: "lap-coach",
+    label: "Lap coach",
+    tag: "Review · Coach",
+    title: "Where the gap is, and which laps are fair to chase",
+    summary:
+      "Compare a race or qualifying lap with a faster one and Review's Coach says where the time went, corner by corner and phase by phase. Show me steps through it on the map, and chips on the leaderboard flag laps set on less fuel, a cooler track or in another car.",
+    specs: [
+      ["Phases", "Braking, turn-in, mid-corner, exit and exit run"],
+      ["Show me", "Each corner zoomed on the map and charts, step by step"],
+      ["Fair chips", "Class, conditions, fuel, track and air temperature, tyres, car"],
+    ],
+    visual: <LazyVisual id="review-coach" />,
+    page: "lap-coach",
+  },
+  {
     id: "track-map",
     label: "3D track maps",
     tag: "32 bundled",
@@ -247,6 +308,36 @@ const SOURCES: FeatureSource[] = [
       ["League board", "Every member's best clean lap, filtered by track, class and car"],
     ],
     visual: <LazyVisual id="streambot" />,
+  },
+  {
+    id: "rev-lights",
+    label: "Rev lights & haptics",
+    tag: "Peripherals",
+    title: "Rev lights, bass shakers and pedal haptics",
+    summary:
+      "The Peripherals tab drives the rest of the rig from live telemetry, with Pit House and SimHub closed: rev lights on MOZA and Fanatec rims and SimHub-firmware bars, bass shakers on the seat and shakers on the pedals.",
+    specs: [
+      ["MOZA", "Rim lights: rev bar, shift flash, limiter and flags. Tested on an R12 + KS"],
+      ["Fanatec", "Rim rev lights, new and not yet tried on every rim"],
+      ["Shakers", "Gear shifts, kerbs, engine, ABS, lock-ups, wheelspin and impacts"],
+    ],
+    visual: <LazyVisual id="peripherals" />,
+    page: "peripherals",
+  },
+  {
+    id: "force-feedback",
+    label: "Force feedback",
+    tag: "Wheel tab · Alpha",
+    title: "Le Mans Ultimate force feedback, from telemetry",
+    summary:
+      "The Wheel tab runs MyFFB to build LMU's force feedback from the car's live telemetry, with real-car effects and auto strength that learns each car. An early alpha: switch it on with the car stationary and keep the output limit low.",
+    specs: [
+      ["Sim", "Le Mans Ultimate only"],
+      ["Needs", "vJoy, and a DirectInput force feedback wheelbase"],
+      ["Safety", "Output limit starts at 30%; nothing is sent until you calibrate"],
+    ],
+    visual: <LazyVisual id="wheel-tab" />,
+    page: "force-feedback",
   },
 ];
 

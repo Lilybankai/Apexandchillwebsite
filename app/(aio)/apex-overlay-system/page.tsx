@@ -16,6 +16,7 @@ import { CompactCatalogue } from "@/components/aio/hub/CompactCatalogue";
 import { FeatureExplorer } from "@/components/aio/hub/FeatureExplorer";
 import { HubPricing } from "@/components/aio/hub/HubPricing";
 import { HubReviews } from "@/components/aio/hub/HubReviews";
+import { SimChooser } from "@/components/aio/hub/SimChooser";
 import { ProofStrip } from "@/components/aio/hub/ProofStrip";
 import { HUB_FEATURES } from "@/components/aio/hub/features";
 import { AIO_PRODUCT } from "@/lib/aio";
@@ -89,7 +90,8 @@ export default async function ApexAioSystemPage() {
   const heroFacts = [
     `${PRICE}/month after the trial`,
     "Signed installer, no SmartScreen warning",
-    "No plugin needed for LMU",
+    "Le Mans Ultimate + RaceRoom",
+    "No plugin needed",
     "Runs inside OBS's own browser",
     `v${APP_VERSION} · Windows`,
   ];
@@ -124,10 +126,10 @@ export default async function ApexAioSystemPage() {
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
             <div className="lg:col-span-7">
               <p className="mb-5 font-mono text-[11px] uppercase tracking-[0.28em] text-subtle">
-                Apex AIO System · Le Mans Ultimate · rFactor 2
+                Apex AIO System · Le Mans Ultimate · RaceRoom · rFactor 2
               </p>
               <h1 className="text-4xl font-bold text-ink sm:text-5xl lg:text-6xl">
-                Apex AIO, the all-in-one <span className="text-gradient">Le Mans Ultimate</span> app
+                Apex AIO, the all-in-one app for <span className="text-gradient">Le Mans Ultimate</span> and RaceRoom
               </h1>
             </div>
             <div className="lg:col-span-5">
@@ -138,7 +140,10 @@ export default async function ApexAioSystemPage() {
                 on push-to-talk, <Link href="/lmu-setups" className={TOPIC_LINK}>setups</Link> tuned from
                 what you ask for, a live team <Link href="/lmu-pit-wall" className={TOPIC_LINK}>pit wall</Link>{" "}
                 on any device, and <Link href="/lmu-telemetry" className={TOPIC_LINK}>telemetry</Link>{" "}
-                review of every lap you&apos;ve driven.
+                review of every lap you&apos;ve driven. In <Link href="/raceroom-app" className={TOPIC_LINK}>RaceRoom</Link>{" "}
+                too, plus <Link href="/sim-racing-training-overlays" className={TOPIC_LINK}>training overlays</Link>, a{" "}
+                <Link href="/sim-racing-practice-coach" className={TOPIC_LINK}>practice coach</Link> and{" "}
+                <Link href="/sim-racing-rev-lights" className={TOPIC_LINK}>rev lights and shakers</Link> for the rig.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Button href={DOWNLOAD_PATH} size="lg" clip download={INSTALLER_FILENAME}>
@@ -213,6 +218,10 @@ export default async function ApexAioSystemPage() {
         </div>
       </section>
 
+      {/* ── The two sims, and every page ─────────────────────────────────────
+          Unnumbered, like the film, so the numbered sections keep their numbers. */}
+      <SimChooser />
+
       {/* ── Promo film ───────────────────────────────────────────────────────
           The 95-second launch film, recorded in the real app and the sim. It
           has a soundtrack, so it never autoplays: the poster (the "OUT NOW"
@@ -263,7 +272,7 @@ export default async function ApexAioSystemPage() {
             index="02"
             id="features-heading"
             label={`Features · ${HUB_FEATURES.length}`}
-            title="Everything an LMU driver needs, in one app"
+            title="Everything an LMU or RaceRoom driver needs, in one app"
             lead="Pick a feature for the spec and a working rebuild of the app's own panel, then follow the link for the full page on it."
           />
           <FeatureExplorer features={HUB_FEATURES} />

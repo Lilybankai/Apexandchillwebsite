@@ -87,7 +87,7 @@ const POLICY_PAGES: LlmsLink[] = [
 ];
 
 const SUMMARY =
-  "Apex & Chill Racing is a UK-based, multi-platform sim racing community, founded in 2025, running competitive Gran Turismo 7 (PlayStation) and Le Mans Ultimate (PC) leagues. It also publishes Apex AIO, a Windows companion app for Le Mans Ultimate.";
+  "Apex & Chill Racing is a UK-based, multi-platform sim racing community, founded in 2025, running competitive Gran Turismo 7 (PlayStation) and Le Mans Ultimate (PC) leagues. It also publishes Apex AIO, a Windows companion app for Le Mans Ultimate and RaceRoom.";
 
 const DETAILS = [
   "- 200+ drivers from 12 countries; five seasons and 100+ races run.",

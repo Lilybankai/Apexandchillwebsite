@@ -69,6 +69,12 @@ export function buildAioBreadcrumbJsonLd(key: AioPageKey) {
   ];
   if (key !== "overview") {
     const page = getAioPage(key);
+    // A page that sits under another (the RaceRoom feature pages under the
+    // RaceRoom page) names it between the hub and itself.
+    if (page.parent && page.parent !== "overview") {
+      const parent = getAioPage(page.parent);
+      items.push({ name: parent.breadcrumb, item: `${SITE_URL}${parent.path}` });
+    }
     items.push({ name: page.breadcrumb, item: `${SITE_URL}${page.path}` });
   }
   return {
@@ -103,6 +109,38 @@ export function buildAioWebPageJsonLd(key: AioPageKey) {
     isPartOf: { "@type": "WebSite", "@id": WEBSITE_ID, name: "Apex & Chill Racing", url: SITE_URL },
     publisher: { "@id": ORGANIZATION_ID, name: "Apex & Chill Racing", url: SITE_URL },
     ...(key === "overview" ? { mainEntity: product } : { about: product }),
+  };
+}
+
+/**
+ * The app as this topic page describes it: the same SoftwareApplication node
+ * as the hub's (same `@id`), with the offer, but with the features this page
+ * is about and without the rating. Review markup belongs only on the page
+ * that shows the reviews, and that's the hub.
+ */
+export function buildAioTopicSoftwareJsonLd(key: Exclude<AioPageKey, "overview">, featureList: readonly string[]) {
+  const page = getAioPage(key);
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "@id": AIO_SOFTWARE_ID,
+    name: AIO_PRODUCT.name,
+    url: PAGE_URL,
+    applicationCategory: "GameApplication",
+    applicationSubCategory: "Sim racing telemetry, coaching and race engineer software",
+    operatingSystem: "Windows",
+    description: page.description,
+    featureList: [...featureList],
+    mainEntityOfPage: `${SITE_URL}${page.path}`,
+    publisher: { "@type": "Organization", "@id": ORGANIZATION_ID, name: "Apex & Chill Racing", url: SITE_URL },
+    offers: {
+      "@type": "Offer",
+      url: PAGE_URL,
+      price: AIO_PRODUCT.price.toFixed(2),
+      priceCurrency: "GBP",
+      availability: "https://schema.org/InStock",
+      description: `${AIO_PRODUCT.trialDays}-day free trial, then ${AIO_PRODUCT.priceDisplay} per month`,
+    },
   };
 }
 
@@ -147,6 +185,21 @@ export const AIO_METADATA: Metadata = {
     "LMU streaming overlay",
     "LMU pit stop timer",
     "best LMU overlays",
+    "RaceRoom overlays",
+    "RaceRoom app",
+    "RaceRoom race engineer",
+    "R3E telemetry app",
+    "RaceRoom leaderboard",
+    "sim racing training overlay",
+    "Ghost HUD",
+    "sim racing practice coach",
+    "AI driving coach sim racing",
+    "sim racing lap comparison",
+    "LMU force feedback",
+    "MOZA rev lights",
+    "Fanatec rev lights",
+    "bass shaker software",
+    "pedal haptics",
     "Apex AIO",
   ],
   alternates: { canonical: PAGE_PATH },
@@ -158,13 +211,13 @@ export const AIO_METADATA: Metadata = {
     siteName: "Apex & Chill Racing",
     title: TITLE,
     description:
-      "Twenty overlays, a voice race engineer, setup optimiser and live team pit wall for LMU and rFactor 2 in one Windows app.",
+      "Overlays, a voice race engineer, coaching, telemetry and rig lights for Le Mans Ultimate and RaceRoom in one Windows app.",
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description:
-      "20 lightweight overlays, a voice race engineer, setup optimiser and live team pit wall. Try Apex AIO free for 7 days.",
+      "Overlays, a voice race engineer, coaching and rig lights for Le Mans Ultimate and RaceRoom. Try Apex AIO free for 7 days.",
   },
 };
 
@@ -208,6 +261,13 @@ export function buildAioSoftwareJsonLd(release: AioRelease = AIO_FALLBACK_RELEAS
       "3D track maps",
       "Track limits and pit-stop tools",
       "Twitch and YouTube StreamBot",
+      "RaceRoom support: overlays with live ranked rating and reputation, race engineer, leaderboards and race review",
+      "Training mode with Ghost HUD, a brake cue and corner analysis",
+      "Practice coach: corner-by-corner accuracy, AI takeaways, driving habits and live radio cues",
+      "Lap coach with Show me and fair-comparison chips on the leaderboards",
+      "Rev lights for MOZA and Fanatec wheels and SimHub-compatible light bars",
+      "Bass shakers and pedal haptics from live telemetry",
+      "Le Mans Ultimate force feedback through MyFFB (early alpha)",
     ],
     publisher: {
       "@type": "Organization",

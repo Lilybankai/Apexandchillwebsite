@@ -1,21 +1,19 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SectionHeading } from "@/components/aio/SectionHeading";
-import { AIO_FEATURE_PAGES, type AioPageKey } from "@/lib/aio-pages";
+import { relatedAioPages } from "@/lib/aio-nav";
+import type { AioPageKey } from "@/lib/aio-pages";
 
 /**
- * "The rest of the app": an index of every other Apex AIO page. Every topic
- * page carries it so each one links to all the others, which is what lets
- * search engines (and people) see the section as one product rather than five
- * orphans.
+ * "The rest of the app": the Apex AIO pages nearest this one. Every topic page
+ * carries it, so each links to its neighbours, the matching page for the other
+ * sim where there is one, and the hub. That is what lets search engines (and
+ * people) see the section as one product rather than a pile of orphans.
  *
- * Numbered in product-bar order, so a page keeps its number wherever it is
- * listed from.
+ * Which pages, and in what order, is `relatedAioPages` in `lib/aio-nav.ts`.
  */
 export function AioRelatedPages({ current }: { current: AioPageKey }) {
-  const others = AIO_FEATURE_PAGES.map((page, i) => ({ page, number: String(i + 1).padStart(2, "0") })).filter(
-    ({ page }) => page.key !== current,
-  );
+  const others = relatedAioPages(current).map((page, i) => ({ page, number: String(i + 1).padStart(2, "0") }));
   return (
     <section className="border-t border-line py-16">
       <div className="container-rail">

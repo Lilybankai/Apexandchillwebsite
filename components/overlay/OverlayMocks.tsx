@@ -19,7 +19,7 @@ import styles from "./mocks.module.css";
  */
 
 /** Theme tokens, verbatim from the overlay's theme.css `:root`. */
-const T = {
+export const T = {
   panel: "#0c0e18", // --bg-panel
   panel2: "#10131f", // --bg-panel-2 — rows/cells
   panel3: "#161a29", // --bg-panel-3 — player row
@@ -41,10 +41,10 @@ const T = {
 } as const;
 
 /** The 3px vertical brand stripe every panel carries down its left edge. */
-const ACCENT_BAR = `linear-gradient(180deg, ${T.cyan} 0%, ${T.purple} 55%, ${T.magenta} 100%)`;
+export const ACCENT_BAR = `linear-gradient(180deg, ${T.cyan} 0%, ${T.purple} 55%, ${T.magenta} 100%)`;
 
 /** Per-class colours — from client.js, applied inline exactly as the app does. */
-const CLASS_COLOURS: Record<string, string> = {
+export const CLASS_COLOURS: Record<string, string> = {
   HY: T.loss, // Hypercar — #ff5470
   P2: "#4f8bff",
   P3: T.cyan,
@@ -61,7 +61,7 @@ const CLASS_COLOURS: Record<string, string> = {
  * `.panel` — solid and opaque, because in the app these sit on top of the sim's
  * own HUD and have to fully occlude it.
  */
-function Panel({
+export function Panel({
   title,
   meta,
   metaLarge = false,

@@ -55,7 +55,11 @@ const BRANDS = [
 const PAGE_FAQ = [
   {
     q: "Can I use MOZA rev lights without Pit House running?",
-    a: "Yes. With Pit House closed the wheel's lights normally go dark, because nothing is sending them telemetry. Apex takes them over and runs them from the car: the rev bar, a shift flash, the pit limiter and flags. Apex only ever sets the lights, never the motor, force feedback or firmware, and when Apex closes the wheel gets its own light settings back. Tested on a MOZA R12 with a KS wheel.",
+    a: "Yes. With Pit House closed the wheel's lights normally go dark, because nothing is sending them telemetry. Apex takes them over and runs them from the car: the rev bar, a shift flash, the pit limiter and flags. Apex only ever sets the lights, never the motor, force feedback or firmware, and when Apex closes the wheel gets its own light settings back. Need Pit House to change a setting? Open it and Apex lets go of the wheel straight away, then takes the lights back when you quit Pit House. Tested on a MOZA R12 with a KS wheel.",
+  },
+  {
+    q: "Will Apex stop Pit House changing my force feedback settings?",
+    a: "No. Windows lets only one app talk to the MOZA base at a time, so Apex steps aside as soon as Pit House opens. Change what you need in Pit House, quit it, and Apex picks the rev lights up again within a few seconds.",
   },
   {
     q: "Does Apex AIO drive Fanatec rev lights?",
@@ -119,7 +123,7 @@ export default function RevLightsPage() {
               index="01"
               label="Rev lights"
               title="MOZA rev lights without Pit House"
-              lead="Close Pit House and Apex takes over the lights on your MOZA rim. It only ever sets the lights; it never touches the motor, force feedback, calibration or firmware. When Apex closes, the wheel gets its own light settings back."
+              lead="Close Pit House and Apex takes over the lights on your MOZA rim. It only ever sets the lights; it never touches the motor, force feedback, calibration or firmware. When Apex closes, the wheel gets its own light settings back, and the moment you open Pit House, Apex steps aside so Pit House can change your settings."
             />
             <ol className="border-t border-line">
               {LIGHT_LAYERS.map((l, i) => (

@@ -23,6 +23,7 @@ const FEATURES = [
   "Pedal haptics: ABS and lock-ups through the brake, traction control and wheelspin through the throttle",
   "Recognises MOZA, Fanatec, Asetek, Simucube, Simagic, Logitech, Thrustmaster and more by name",
   "Le Mans Ultimate and RaceRoom",
+  "In beta: switch Apex to the beta channel in Settings to use it",
 ];
 
 /** What the lights show, in the order they win when two want the bar at once. */
@@ -53,6 +54,10 @@ const BRANDS = [
 ] as const;
 
 const PAGE_FAQ = [
+  {
+    q: "How do I get the Peripherals tab?",
+    a: "It's in beta. In Apex AIO, open Settings, find Updates and switch to the beta channel. Apex updates to the latest beta, and the Peripherals tab appears in the side rail. Switch back to stable whenever you like: the tab goes away again and your light designs and shaker settings are kept for next time.",
+  },
   {
     q: "Can I use MOZA rev lights without Pit House running?",
     a: "Yes. With Pit House closed the wheel's lights normally go dark, because nothing is sending them telemetry. Apex takes them over and runs them from the car: the rev bar, a shift flash, the pit limiter and flags. Apex only ever sets the lights, never the motor, force feedback or firmware, and when Apex closes the wheel gets its own light settings back. Need Pit House to change a setting? Open it and Apex lets go of the wheel straight away, then takes the lights back when you quit Pit House. Tested on a MOZA R12 with a KS wheel.",
@@ -89,7 +94,7 @@ export default function RevLightsPage() {
       <AioTopicJsonLd page="peripherals" features={FEATURES} />
 
       <AioPageHero
-        kicker="Apex AIO · Peripherals tab · Le Mans Ultimate · RaceRoom"
+        kicker="Apex AIO · Peripherals tab · Beta · Le Mans Ultimate · RaceRoom"
         title={
           <>
             Sim Racing Rev Lights <span className="text-gradient">&amp; Haptics</span>
@@ -102,7 +107,9 @@ export default function RevLightsPage() {
             <strong className="text-ink">SimHub-compatible light bars</strong>,{" "}
             <strong className="text-ink">bass shakers</strong> and <strong className="text-ink">pedal haptics</strong>.
             Pit House and SimHub can stay closed. It lists the sim hardware plugged into your PC by name and says what
-            Apex can drive.
+            Apex can drive.{" "}
+            <strong className="text-ink">The Peripherals tab is in beta:</strong> switch Apex to the beta channel in
+            Settings to use it.
           </>
         }
         stats={[
@@ -110,7 +117,7 @@ export default function RevLightsPage() {
           { value: "7", label: "Shaker effects" },
           { value: "6", label: "Pedal effects" },
         ]}
-        points={["MOZA tested on an R12 + KS", "Fanatec rims: new", "Never on your Windows default output"]}
+        points={["In beta: on the beta channel", "MOZA tested on an R12 + KS", "Never on your Windows default output"]}
         visual={<PeripheralsGalleryMock />}
         frame={false}
       />
@@ -257,7 +264,7 @@ export default function RevLightsPage() {
 
       <AioRelatedPages current="peripherals" />
 
-      <AioTrialCta body="The Peripherals tab comes with the overlays, the race engineer and the coaching, in Le Mans Ultimate and RaceRoom. One subscription, nothing extra for the rig." />
+      <AioTrialCta body="The Peripherals tab (in beta) comes with the overlays, the race engineer and the coaching, in Le Mans Ultimate and RaceRoom. One subscription, nothing extra for the rig." />
     </>
   );
 }

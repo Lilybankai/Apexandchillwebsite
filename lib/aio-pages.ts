@@ -290,11 +290,11 @@ export const AIO_PAGES: readonly AioPage[] = [
   {
     key: "peripherals",
     path: "/sim-racing-rev-lights",
-    navLabel: "Rev lights & haptics",
-    blurb: "MOZA and Fanatec lights, shakers, pedals",
-    title: "Sim Racing Rev Lights, Bass Shakers & Pedal Haptics | Apex AIO",
+    navLabel: "Rev lights & haptics (beta)",
+    blurb: "In beta: MOZA and Fanatec lights, shakers, pedals",
+    title: "Sim Racing Rev Lights, Bass Shakers & Pedal Haptics (Beta) | Apex AIO",
     description:
-      "The Peripherals tab drives MOZA and Fanatec rev lights, SimHub-compatible light bars, bass shakers and pedal haptics from live telemetry in LMU and RaceRoom.",
+      "In beta: the Peripherals tab drives MOZA and Fanatec rev lights, SimHub-compatible light bars, bass shakers and pedal haptics from live telemetry in LMU and RaceRoom.",
     breadcrumb: "Rev Lights & Haptics",
     sims: BOTH,
     related: ["force-feedback"],

@@ -265,8 +265,8 @@ export function buildAioSoftwareJsonLd(release: AioRelease = AIO_FALLBACK_RELEAS
       "Training mode with Ghost HUD, a brake cue and corner analysis",
       "Practice coach: corner-by-corner accuracy, AI takeaways, driving habits and live radio cues",
       "Lap coach with Show me and fair-comparison chips on the leaderboards",
-      "Rev lights for MOZA and Fanatec wheels and SimHub-compatible light bars",
-      "Bass shakers and pedal haptics from live telemetry",
+      "Rev lights for MOZA and Fanatec wheels and SimHub-compatible light bars (beta)",
+      "Bass shakers and pedal haptics from live telemetry (beta)",
       "Le Mans Ultimate force feedback through MyFFB (early alpha)",
     ],
     publisher: {

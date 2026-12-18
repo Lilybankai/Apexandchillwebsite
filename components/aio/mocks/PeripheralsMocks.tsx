@@ -51,7 +51,7 @@ const TONE = {
 /** The gallery: a card per device Apex found. */
 export function PeripheralsGalleryMock({ className }: { className?: string }) {
   return (
-    <AppTabFrame tab="Peripherals" meta="6 devices" className={className}>
+    <AppTabFrame tab="Peripherals · Beta" meta="6 devices" className={className}>
       <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {DEVICES.map((d) => (
           <li key={d.name} className="rounded-lg border border-line bg-surface/30 p-3">

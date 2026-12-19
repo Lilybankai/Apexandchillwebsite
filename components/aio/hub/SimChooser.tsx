@@ -15,7 +15,7 @@ export function SimChooser() {
   const shared = AIO_NAV.filter((g) => g.id !== "lmu" && g.id !== "r3e");
 
   return (
-    <section id="sims" aria-labelledby="sims-heading" className="container-rail scroll-mt-36 pt-20">
+    <section id="sims" aria-labelledby="sims-heading" className="container-rail scroll-mt-aio pt-20">
       <SectionHeading
         id="sims-heading"
         label="Two sims · One app"

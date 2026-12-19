@@ -142,7 +142,7 @@ export default function RaceRoomAppPage() {
       />
 
       {/* 01 · Everything in RaceRoom: one card per part, each to its page */}
-      <section id="features" className="container-rail scroll-mt-36 py-20">
+      <section id="features" className="container-rail scroll-mt-aio py-20">
         <SectionHeading
           index="01"
           label="RaceRoom · What's in it"
@@ -171,7 +171,7 @@ export default function RaceRoomAppPage() {
       </section>
 
       {/* 02 · Ranked: prose on the left, the Leaderboard Challenge board on the right */}
-      <section id="ranked" className="scroll-mt-36 border-y border-line bg-surface/30 py-20">
+      <section id="ranked" className="scroll-mt-aio border-y border-line bg-surface/30 py-20">
         <div className="container-rail grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
           <div className="lg:col-span-7">
             <SectionHeading
@@ -210,7 +210,7 @@ export default function RaceRoomAppPage() {
       </section>
 
       {/* 03 · Set-up: three steps, left to right */}
-      <section id="setup" className="container-rail scroll-mt-36 py-20">
+      <section id="setup" className="container-rail scroll-mt-aio py-20">
         <SectionHeading
           index="03"
           label="Set-up · No plugin"
@@ -231,7 +231,7 @@ export default function RaceRoomAppPage() {
       </section>
 
       {/* 04 · What stays LMU only, said plainly */}
-      <section id="limits" className="scroll-mt-36 border-y border-line bg-surface/30 py-20">
+      <section id="limits" className="scroll-mt-aio border-y border-line bg-surface/30 py-20">
         <div className="container-rail grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <SectionHeading

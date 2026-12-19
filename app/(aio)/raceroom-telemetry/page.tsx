@@ -94,7 +94,7 @@ export default function RaceRoomTelemetryPage() {
       />
 
       {/* 01 · League leaderboards */}
-      <section id="leaderboards" className="container-rail scroll-mt-36 py-20">
+      <section id="leaderboards" className="container-rail scroll-mt-aio py-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <SectionHeading index="01" label="Leaderboards · Your league" title="RaceRoom leaderboards for your league" />
@@ -127,7 +127,7 @@ export default function RaceRoomTelemetryPage() {
       </section>
 
       {/* 02 · Races in Review */}
-      <section id="race-review" className="scroll-mt-36 border-y border-line bg-surface/30 py-20">
+      <section id="race-review" className="scroll-mt-aio border-y border-line bg-surface/30 py-20">
         <div className="container-rail grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
           <div className="lg:col-span-5">
             <SectionHeading
@@ -155,7 +155,7 @@ export default function RaceRoomTelemetryPage() {
       </section>
 
       {/* 03 · Laps: what the recorded laps feed */}
-      <section id="laps" className="container-rail scroll-mt-36 py-20">
+      <section id="laps" className="container-rail scroll-mt-aio py-20">
         <SectionHeading
           index="03"
           label="Laps · Telemetry"

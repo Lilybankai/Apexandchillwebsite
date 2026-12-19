@@ -105,7 +105,7 @@ export default function RaceRoomOverlaysPage() {
       />
 
       {/* 01 · The widgets, as a list */}
-      <section id="widgets" className="container-rail scroll-mt-36 py-20">
+      <section id="widgets" className="container-rail scroll-mt-aio py-20">
         <SectionHeading
           index="01"
           label="RaceRoom · Widgets"
@@ -132,7 +132,7 @@ export default function RaceRoomOverlaysPage() {
       </section>
 
       {/* 02 · Ranked columns */}
-      <section id="rating" className="scroll-mt-36 border-y border-line bg-surface/30 py-20">
+      <section id="rating" className="scroll-mt-aio border-y border-line bg-surface/30 py-20">
         <div className="container-rail grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
             <SectionHeading index="02" label="Ranked · Standings" title="A RaceRoom rating overlay on the standings" />
@@ -182,7 +182,7 @@ export default function RaceRoomOverlaysPage() {
       </section>
 
       {/* 03 · The pit panel: spec on the left, the panel on the right */}
-      <section id="pit-panel" className="container-rail scroll-mt-36 py-20">
+      <section id="pit-panel" className="container-rail scroll-mt-aio py-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
           <div className="lg:col-span-7">
             <SectionHeading

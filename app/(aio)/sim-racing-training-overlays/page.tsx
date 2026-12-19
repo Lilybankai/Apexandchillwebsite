@@ -142,7 +142,7 @@ export default function TrainingOverlaysPage() {
       />
 
       {/* 01 · What Training mode is: prose and spec */}
-      <section id="training-mode" className="container-rail scroll-mt-36 py-20">
+      <section id="training-mode" className="container-rail scroll-mt-aio py-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <SectionHeading index="01" label="Training mode · How it works" title="Training mode: one set of overlays for practice" />
@@ -177,7 +177,7 @@ export default function TrainingOverlaysPage() {
       </section>
 
       {/* 02 · What to chase */}
-      <section id="chase" className="scroll-mt-36 border-y border-line bg-surface/30 py-20">
+      <section id="chase" className="scroll-mt-aio border-y border-line bg-surface/30 py-20">
         <div className="container-rail">
           <SectionHeading
             index="02"
@@ -204,7 +204,7 @@ export default function TrainingOverlaysPage() {
       </section>
 
       {/* 03 · The widgets: the list, then two of them large */}
-      <section id="widgets" className="container-rail scroll-mt-36 py-20">
+      <section id="widgets" className="container-rail scroll-mt-aio py-20">
         <SectionHeading
           index="03"
           label="Training widgets"

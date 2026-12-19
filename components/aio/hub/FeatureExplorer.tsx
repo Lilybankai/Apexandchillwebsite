@@ -91,7 +91,7 @@ export function FeatureExplorer({ features }: { features: readonly HubFeature[] 
           aria-labelledby={`feature-tab-${feature.id}`}
           tabIndex={0}
           hidden={i !== active}
-          className="min-w-0 scroll-mt-36 focus-visible:outline-none lg:min-h-[560px]"
+          className="min-w-0 scroll-mt-aio focus-visible:outline-none lg:min-h-[560px]"
         >
           <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] xl:items-start">
             <div>

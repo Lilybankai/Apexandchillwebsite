@@ -163,7 +163,7 @@ export default function LmuRaceEngineerPage() {
       />
 
       {/* ── 01 How it works: a teardown of one exchange ───────────────────── */}
-      <section id="how-it-works" className="scroll-mt-36 py-20">
+      <section id="how-it-works" className="scroll-mt-aio py-20">
         <div className="container-rail">
           <div className="grid gap-x-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
@@ -210,7 +210,7 @@ export default function LmuRaceEngineerPage() {
       </section>
 
       {/* ── 02 The 28 questions, as a radio log ──────────────────────────── */}
-      <section id="questions" className="scroll-mt-36 border-y border-line bg-surface/30 py-20">
+      <section id="questions" className="scroll-mt-aio border-y border-line bg-surface/30 py-20">
         <div className="container-rail">
           <SectionHeading
             index="02"
@@ -274,7 +274,7 @@ export default function LmuRaceEngineerPage() {
       </section>
 
       {/* ── 03 Proactive radio, as a three-position dial ─────────────────── */}
-      <section id="proactive-radio" className="container-rail scroll-mt-36 py-20">
+      <section id="proactive-radio" className="container-rail scroll-mt-aio py-20">
         <SectionHeading
           index="03"
           label="Proactive radio"
@@ -354,7 +354,7 @@ export default function LmuRaceEngineerPage() {
       </section>
 
       {/* ── 04 Privacy, as a spec sheet ───────────────────────────────────── */}
-      <section id="privacy" className="scroll-mt-36 border-y border-line bg-surface/30 py-20">
+      <section id="privacy" className="scroll-mt-aio border-y border-line bg-surface/30 py-20">
         <div className="container-rail grid gap-12 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5">
             <SectionHeading
@@ -377,7 +377,7 @@ export default function LmuRaceEngineerPage() {
       </section>
 
       {/* ── 05 Voices and cost: big figures, then the ledger ──────────────── */}
-      <section id="voices" className="container-rail scroll-mt-36 py-20">
+      <section id="voices" className="container-rail scroll-mt-aio py-20">
         <SectionHeading index="05" label="Bundled · signed · included" title="Six voices, nothing to download" />
 
         <div className="grid gap-12 lg:grid-cols-12">

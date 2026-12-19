@@ -87,7 +87,7 @@ function ReleaseEntry({ release, latest }: { release: AioChangelogRelease; lates
     <article
       id={anchor}
       aria-labelledby={`${anchor}-title`}
-      className="grid scroll-mt-36 gap-6 border-b border-line py-12 lg:grid-cols-[13rem_1fr] lg:gap-12"
+      className="grid scroll-mt-aio gap-6 border-b border-line py-12 lg:grid-cols-[13rem_1fr] lg:gap-12"
     >
       <header className="lg:sticky lg:top-40 lg:self-start">
         <h3 id={`${anchor}-title`} className="font-mono text-3xl font-semibold normal-case tabular-nums leading-none text-ink">
@@ -113,7 +113,7 @@ function EarlierRelease({ release }: { release: AioChangelogRelease }) {
   const anchor = releaseAnchor(release.version);
   const summary = releaseSummary(release.body);
   return (
-    <details id={anchor} className="group scroll-mt-36 border-b border-line">
+    <details id={anchor} className="group scroll-mt-aio border-b border-line">
       <summary className="grid cursor-pointer list-none grid-cols-[1fr_auto] items-baseline gap-x-4 gap-y-1 py-4 transition-colors hover:bg-surface/40 sm:grid-cols-[7rem_11rem_1fr_auto] sm:px-2 [&::-webkit-details-marker]:hidden">
         <h3 className="font-mono text-lg font-semibold normal-case tabular-nums text-ink group-hover:text-cyan">
           <span className="sr-only">Apex AIO </span>v{release.version}
@@ -184,7 +184,7 @@ export default async function ApexAioChangelogPage() {
 
       {releases.length === 0 ? (
         // GitHub couldn't be read and there was no earlier copy to fall back on.
-        <section id="releases" aria-labelledby="releases-heading" className="container-rail scroll-mt-36 py-20">
+        <section id="releases" aria-labelledby="releases-heading" className="container-rail scroll-mt-aio py-20">
           <div className="max-w-2xl border border-line bg-base/60">
             <p className="border-b border-line px-5 py-3 font-mono text-[10px] uppercase tracking-[0.24em] text-subtle">
               Release notes
@@ -209,7 +209,7 @@ export default async function ApexAioChangelogPage() {
         </section>
       ) : (
         <>
-          <section id="releases" aria-labelledby="releases-heading" className="container-rail scroll-mt-36 py-20">
+          <section id="releases" aria-labelledby="releases-heading" className="container-rail scroll-mt-aio py-20">
             <SectionHeading
               index="01"
               id="releases-heading"
@@ -228,7 +228,7 @@ export default async function ApexAioChangelogPage() {
             <section
               id="earlier"
               aria-labelledby="earlier-heading"
-              className="scroll-mt-36 border-y border-line bg-surface/30 py-20"
+              className="scroll-mt-aio border-y border-line bg-surface/30 py-20"
             >
               <div className="container-rail">
                 <SectionHeading

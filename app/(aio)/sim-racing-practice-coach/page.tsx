@@ -109,7 +109,7 @@ export default function PracticeCoachPage() {
       />
 
       {/* 01 · The Practice tab: the five cards */}
-      <section id="practice-tab" className="container-rail scroll-mt-36 py-20">
+      <section id="practice-tab" className="container-rail scroll-mt-aio py-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <SectionHeading
@@ -139,7 +139,7 @@ export default function PracticeCoachPage() {
       </section>
 
       {/* 02 · The AI coach */}
-      <section id="ai-coach" className="scroll-mt-36 border-y border-line bg-surface/30 py-20">
+      <section id="ai-coach" className="scroll-mt-aio border-y border-line bg-surface/30 py-20">
         <div className="container-rail grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
             <SectionHeading index="02" label="AI Coach" title="An AI driving coach that doesn't make things up" />
@@ -176,7 +176,7 @@ export default function PracticeCoachPage() {
       </section>
 
       {/* 03 · The live coach on the radio */}
-      <section id="live-coach" className="container-rail scroll-mt-36 py-20">
+      <section id="live-coach" className="container-rail scroll-mt-aio py-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
           <div className="lg:col-span-6">
             <SectionHeading

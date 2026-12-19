@@ -123,7 +123,7 @@ export default function RaceRoomRaceEngineerPage() {
       />
 
       {/* 01 · The calls */}
-      <section id="calls" className="container-rail scroll-mt-36 py-20">
+      <section id="calls" className="container-rail scroll-mt-aio py-20">
         <SectionHeading
           index="01"
           label="Radio · Unprompted"
@@ -144,7 +144,7 @@ export default function RaceRoomRaceEngineerPage() {
       </section>
 
       {/* 02 · Push-to-talk questions */}
-      <section id="ask" className="scroll-mt-36 border-y border-line bg-surface/30 py-20">
+      <section id="ask" className="scroll-mt-aio border-y border-line bg-surface/30 py-20">
         <div className="container-rail grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <SectionHeading
@@ -180,7 +180,7 @@ export default function RaceRoomRaceEngineerPage() {
       </section>
 
       {/* 03 · Practice: the coach on the same radio */}
-      <section id="practice" className="container-rail scroll-mt-36 py-20">
+      <section id="practice" className="container-rail scroll-mt-aio py-20">
         <SectionHeading
           index="03"
           label="Practice · The same radio"

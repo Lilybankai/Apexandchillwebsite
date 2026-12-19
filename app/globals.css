@@ -109,6 +109,18 @@
     @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
   }
 
+  /* Where an in-page link lands on an Apex AIO page: clear of the site header
+     and the product bar under it. Below lg that is a 64 px header and the
+     bar's two rows (sim tabs, page chips); from lg, an 80 px header and one. */
+  .scroll-mt-aio {
+    scroll-margin-top: 11rem;
+  }
+  @media (min-width: 1024px) {
+    .scroll-mt-aio {
+      scroll-margin-top: 9rem;
+    }
+  }
+
   /* Glassy neon panel — the default card surface treatment */
   .glass {
     background: linear-gradient(

@@ -135,7 +135,7 @@ export default function LmuForceFeedbackPage() {
       </section>
 
       {/* 01 · How it works: prose and spec */}
-      <section id="how-it-works" className="container-rail scroll-mt-36 py-20">
+      <section id="how-it-works" className="container-rail scroll-mt-aio py-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <SectionHeading index="01" label="Wheel tab · How it works" title="Le Mans Ultimate FFB, made from telemetry" />
@@ -167,7 +167,7 @@ export default function LmuForceFeedbackPage() {
       </section>
 
       {/* 02 · Set-up */}
-      <section id="setup" className="scroll-mt-36 border-y border-line bg-surface/30 py-20">
+      <section id="setup" className="scroll-mt-aio border-y border-line bg-surface/30 py-20">
         <div className="container-rail">
           <SectionHeading
             index="02"
@@ -190,7 +190,7 @@ export default function LmuForceFeedbackPage() {
       </section>
 
       {/* 03 · The settings */}
-      <section id="settings" className="container-rail scroll-mt-36 py-20">
+      <section id="settings" className="container-rail scroll-mt-aio py-20">
         <SectionHeading
           index="03"
           label="Settings · Every slider explained"

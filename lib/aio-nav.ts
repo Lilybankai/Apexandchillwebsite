@@ -13,6 +13,8 @@ export type AioNavGroup = {
   id: "lmu" | "r3e" | "coaching" | "rig";
   /** The menu button. */
   label: string;
+  /** The tab on a phone, where four have to share one row. */
+  short: string;
   /** One line at the top of the open menu. */
   intro: string;
   pages: readonly AioPageKey[];
@@ -22,24 +24,28 @@ export const AIO_NAV: readonly AioNavGroup[] = [
   {
     id: "lmu",
     label: "Le Mans Ultimate",
+    short: "LMU",
     intro: "Everything for LMU, from the overlays to the team pit wall.",
     pages: ["overlays", "vr", "race-engineer", "setups", "pit-wall", "telemetry", "incident-review", "force-feedback"],
   },
   {
     id: "r3e",
     label: "RaceRoom",
+    short: "RaceRoom",
     intro: "Overlays, radio, ranked tools and boards for RaceRoom.",
     pages: ["raceroom", "r3e-overlays", "r3e-race-engineer", "r3e-telemetry"],
   },
   {
     id: "coaching",
     label: "Coaching",
+    short: "Coaching",
     intro: "Get quicker in practice, in Le Mans Ultimate and RaceRoom.",
     pages: ["training", "practice", "lap-coach"],
   },
   {
     id: "rig",
     label: "Rig",
+    short: "Rig",
     intro: "Lights, shakers and force feedback, driven from the car.",
     pages: ["peripherals", "force-feedback"],
   },

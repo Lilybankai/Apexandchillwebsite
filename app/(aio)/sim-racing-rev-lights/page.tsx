@@ -116,7 +116,7 @@ export default function RevLightsPage() {
       />
 
       {/* 01 · Rev lights: what they show, then the editor */}
-      <section id="rev-lights" className="container-rail scroll-mt-36 py-20">
+      <section id="rev-lights" className="container-rail scroll-mt-aio py-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <SectionHeading
@@ -154,7 +154,7 @@ export default function RevLightsPage() {
       </section>
 
       {/* 02 · Fanatec and SimHub bars */}
-      <section id="fanatec-simhub" className="scroll-mt-36 border-y border-line bg-surface/30 py-20">
+      <section id="fanatec-simhub" className="scroll-mt-aio border-y border-line bg-surface/30 py-20">
         <div className="container-rail grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
             <SectionHeading index="02" label="Fanatec · New" title="Fanatec rev lights, driven by Apex" />
@@ -195,7 +195,7 @@ export default function RevLightsPage() {
       </section>
 
       {/* 03 · Shakers and pedals */}
-      <section id="shakers" className="container-rail scroll-mt-36 py-20">
+      <section id="shakers" className="container-rail scroll-mt-aio py-20">
         <SectionHeading
           index="04"
           label="Bass shakers · Pedal haptics"
@@ -224,7 +224,7 @@ export default function RevLightsPage() {
       </section>
 
       {/* 04 · Device recognition */}
-      <section id="devices" className="scroll-mt-36 border-t border-line bg-surface/30 py-20">
+      <section id="devices" className="scroll-mt-aio border-t border-line bg-surface/30 py-20">
         <div className="container-rail grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <SectionHeading

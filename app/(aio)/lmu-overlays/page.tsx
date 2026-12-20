@@ -221,7 +221,7 @@ export default function LmuOverlaysPage() {
       />
 
       {/* ── 01 The catalogue ──────────────────────────────────────────────── */}
-      <section id="widgets" className="scroll-mt-36 py-20">
+      <section id="widgets" className="scroll-mt-aio py-20">
         <div className="container-rail">
           <Reveal>
             <SectionHeading
@@ -246,7 +246,7 @@ export default function LmuOverlaysPage() {
       </section>
 
       {/* ── 02 The monitor wall ───────────────────────────────────────────── */}
-      <section id="on-screen" className="scroll-mt-36 border-y border-line bg-surface/30 py-20">
+      <section id="on-screen" className="scroll-mt-aio border-y border-line bg-surface/30 py-20">
         <div className="container-rail">
           <SectionHeading
             index="02"
@@ -307,7 +307,7 @@ export default function LmuOverlaysPage() {
       </section>
 
       {/* ── 03 OBS vs in-game, as a spec sheet ────────────────────────────── */}
-      <section id="obs-and-in-game" className="container-rail scroll-mt-36 py-20">
+      <section id="obs-and-in-game" className="container-rail scroll-mt-aio py-20">
         <SectionHeading
           index="03"
           label="Destinations"
@@ -360,7 +360,7 @@ export default function LmuOverlaysPage() {
       </section>
 
       {/* ── 04 MFD teardown ───────────────────────────────────────────────── */}
-      <section id="mfd" className="scroll-mt-36 border-t border-line py-20">
+      <section id="mfd" className="scroll-mt-aio border-t border-line py-20">
         <div className="container-rail">
           <SectionHeading
             index="04"
@@ -394,7 +394,7 @@ export default function LmuOverlaysPage() {
       </section>
 
       {/* ── 05 Track map, 7/5 ─────────────────────────────────────────────── */}
-      <section id="track-map" className="scroll-mt-36 border-y border-line bg-surface/30 py-20">
+      <section id="track-map" className="scroll-mt-aio border-y border-line bg-surface/30 py-20">
         <div className="container-rail">
           <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
             <figure className="border border-line bg-base/60 lg:col-span-7">
@@ -454,7 +454,7 @@ export default function LmuOverlaysPage() {
       </section>
 
       {/* ── 06 Track limits + pit predictor, double feature ───────────────── */}
-      <section id="track-limits" className="container-rail scroll-mt-36 py-20">
+      <section id="track-limits" className="container-rail scroll-mt-aio py-20">
         <SectionHeading
           index="06"
           label="The sim's own numbers"
@@ -529,7 +529,7 @@ export default function LmuOverlaysPage() {
       </section>
 
       {/* ── 07 Performance, prose + spec sheet ────────────────────────────── */}
-      <section id="performance" className="container-rail scroll-mt-36 py-20">
+      <section id="performance" className="container-rail scroll-mt-aio py-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5">
             <SectionHeading index="07" label="Weight" title="The lightest LMU overlays you can run" />
@@ -584,7 +584,7 @@ export default function LmuOverlaysPage() {
       </section>
 
       {/* ── 08 Setup, as a timeline ───────────────────────────────────────── */}
-      <section id="setup" className="scroll-mt-36 border-t border-line py-20">
+      <section id="setup" className="scroll-mt-aio border-t border-line py-20">
         <div className="container-rail">
           <SectionHeading
             index="08"

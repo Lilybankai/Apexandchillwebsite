@@ -210,7 +210,7 @@ export default function LmuSetupsPage() {
       />
 
       {/* 01 · Community setups: the browser, drawn up as a teardown */}
-      <section id="community-setups" className="container-rail scroll-mt-36 py-20">
+      <section id="community-setups" className="container-rail scroll-mt-aio py-20">
         <SectionHeading
           index="01"
           label="Community setups"
@@ -237,7 +237,7 @@ export default function LmuSetupsPage() {
       </section>
 
       {/* 02 · Classes: a spec sheet, one row per class */}
-      <section id="classes" className="scroll-mt-36 border-y border-line bg-surface/30 py-20">
+      <section id="classes" className="scroll-mt-aio border-y border-line bg-surface/30 py-20">
         <div className="container-rail">
           <SectionHeading
             index="02"
@@ -269,7 +269,7 @@ export default function LmuSetupsPage() {
       </section>
 
       {/* 03 · Optimiser: the sequence on the left, the spec on the right */}
-      <section id="optimiser" className="container-rail scroll-mt-36 py-20">
+      <section id="optimiser" className="container-rail scroll-mt-aio py-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <SectionHeading
@@ -327,7 +327,7 @@ export default function LmuSetupsPage() {
       </section>
 
       {/* 04 · Editor and library: one big number, then two columns of prose */}
-      <section id="editor" className="scroll-mt-36 border-y border-line bg-surface/30 py-20">
+      <section id="editor" className="scroll-mt-aio border-y border-line bg-surface/30 py-20">
         <div className="container-rail grid gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-4">
             <div className="border-l-2 border-cyan pl-6">
@@ -400,7 +400,7 @@ export default function LmuSetupsPage() {
       )}
 
       {/* 05 · Install: four steps on one line */}
-      <section id="install" className="scroll-mt-36 border-t border-line py-20">
+      <section id="install" className="scroll-mt-aio border-t border-line py-20">
         <div className="container-rail">
           <SectionHeading
             index="05"

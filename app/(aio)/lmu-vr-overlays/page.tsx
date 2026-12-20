@@ -184,7 +184,7 @@ export default function LmuVrOverlaysPage() {
       />
 
       {/* 01 · What it is: prose on the left, the facts as a spec sheet on the right */}
-      <section id="vr" className="container-rail scroll-mt-36 py-20">
+      <section id="vr" className="container-rail scroll-mt-aio py-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <SectionHeading
@@ -233,7 +233,7 @@ export default function LmuVrOverlaysPage() {
       </section>
 
       {/* 02 · The VR tab, working, beside the view it drives */}
-      <section id="vr-tab" className="scroll-mt-36 border-y border-line bg-surface/30 py-20">
+      <section id="vr-tab" className="scroll-mt-aio border-y border-line bg-surface/30 py-20">
         <div className="container-rail">
           <SectionHeading
             index="02"
@@ -267,7 +267,7 @@ export default function LmuVrOverlaysPage() {
       </section>
 
       {/* 03 · The controls, as a glossary */}
-      <section id="placement" className="container-rail scroll-mt-36 py-20">
+      <section id="placement" className="container-rail scroll-mt-aio py-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <SectionHeading
@@ -289,7 +289,7 @@ export default function LmuVrOverlaysPage() {
       </section>
 
       {/* 04 · The MFD: three steps */}
-      <section id="mfd" className="scroll-mt-36 border-y border-line bg-surface/30 py-20">
+      <section id="mfd" className="scroll-mt-aio border-y border-line bg-surface/30 py-20">
         <div className="container-rail">
           <SectionHeading
             index="04"
@@ -327,7 +327,7 @@ export default function LmuVrOverlaysPage() {
       </section>
 
       {/* 05 · The one thing it can't do */}
-      <section id="hands" className="container-rail scroll-mt-36 py-20">
+      <section id="hands" className="container-rail scroll-mt-aio py-20">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           <SectionHeading
             index="05"
@@ -354,7 +354,7 @@ export default function LmuVrOverlaysPage() {
       </section>
 
       {/* 06 · Before you start: a timeline */}
-      <section id="setup" className="scroll-mt-36 border-y border-line bg-surface/30 py-20">
+      <section id="setup" className="scroll-mt-aio border-y border-line bg-surface/30 py-20">
         <div className="container-rail">
           <SectionHeading
             index="06"

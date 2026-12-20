@@ -186,7 +186,7 @@ export default async function ApexAioSystemPage() {
 
         {/* The widgets as a stream shows them: rebuilt in HTML/CSS/SVG from
             the app's own rendering code, laid out on a 16:9 frame. */}
-        <div id="broadcast" className="mx-auto mt-10 w-full max-w-[1440px] scroll-mt-36 px-5 pb-14 sm:px-8 lg:pb-16">
+        <div id="broadcast" className="mx-auto mt-10 w-full max-w-[1440px] scroll-mt-aio px-5 pb-14 sm:px-8 lg:pb-16">
           <BroadcastFrame />
         </div>
       </section>
@@ -228,7 +228,7 @@ export default async function ApexAioSystemPage() {
           title card) shows until someone presses play, and preload="none"
           keeps the 15 MB file off the wire for everyone who doesn't. No index
           on the heading, so the numbered sections below keep their numbers. */}
-      <section id="film" aria-labelledby="film-heading" className="container-rail scroll-mt-36 pt-20">
+      <section id="film" aria-labelledby="film-heading" className="container-rail scroll-mt-aio pt-20">
         <SectionHeading
           id="film-heading"
           label="Watch · 95 seconds"
@@ -252,7 +252,7 @@ export default async function ApexAioSystemPage() {
 
       {/* ── Stint story ──────────────────────────────────────────────────────
           One race in five beats, scroll-driven on a desktop. */}
-      <section id="stint" aria-labelledby="stint-heading" className="container-rail scroll-mt-36 py-20">
+      <section id="stint" aria-labelledby="stint-heading" className="container-rail scroll-mt-aio py-20">
         <SectionHeading
           index="01"
           id="stint-heading"
@@ -266,7 +266,7 @@ export default async function ApexAioSystemPage() {
       {/* ── Feature explorer ─────────────────────────────────────────────────
           Every feature, one tab each, from HUB_FEATURES. Each panel links to
           the topic page that covers it in depth. */}
-      <section id="features" aria-labelledby="features-heading" className="scroll-mt-36 border-t border-line py-20">
+      <section id="features" aria-labelledby="features-heading" className="scroll-mt-aio border-t border-line py-20">
         <div className="container-rail">
           <SectionHeading
             index="02"
@@ -280,7 +280,7 @@ export default async function ApexAioSystemPage() {
       </section>
 
       {/* ── Widget inventory ─────────────────────────────────────────────── */}
-      <section id="widgets" aria-labelledby="widgets-heading" className="scroll-mt-36 border-t border-line py-20">
+      <section id="widgets" aria-labelledby="widgets-heading" className="scroll-mt-aio border-t border-line py-20">
         <div className="container-rail grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionHeading

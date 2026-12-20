@@ -34,7 +34,7 @@ const STEPS: readonly [string, string][] = [
 
 export function HubPricing({ version, index }: { version: string; index?: string }) {
   return (
-    <section id="pricing" aria-labelledby="pricing-heading" className="container-rail scroll-mt-36 py-20">
+    <section id="pricing" aria-labelledby="pricing-heading" className="container-rail scroll-mt-aio py-20">
       <SectionHeading
         index={index}
         id="pricing-heading"

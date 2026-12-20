@@ -107,7 +107,7 @@ export default function LapCoachPage() {
       />
 
       {/* 01 · Review's Coach */}
-      <section id="coach" className="container-rail scroll-mt-36 py-20">
+      <section id="coach" className="container-rail scroll-mt-aio py-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
             <SectionHeading index="01" label="Review · Coach" title="Lap comparison that tells you what to change" />
@@ -140,7 +140,7 @@ export default function LapCoachPage() {
       </section>
 
       {/* 02 · Show me */}
-      <section id="show-me" className="scroll-mt-36 border-y border-line bg-surface/30 py-20">
+      <section id="show-me" className="scroll-mt-aio border-y border-line bg-surface/30 py-20">
         <div className="container-rail">
           <SectionHeading
             index="02"
@@ -162,7 +162,7 @@ export default function LapCoachPage() {
       </section>
 
       {/* 03 · Fair-comparison chips */}
-      <section id="fair-comparison" className="container-rail scroll-mt-36 py-20">
+      <section id="fair-comparison" className="container-rail scroll-mt-aio py-20">
         <SectionHeading
           index="03"
           label="Leaderboards · Fair comparison"

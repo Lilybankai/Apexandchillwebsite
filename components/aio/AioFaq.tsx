@@ -37,7 +37,7 @@ export function AioFaq({
   const columns = [items.filter((_, i) => i % 2 === 0), items.filter((_, i) => i % 2 === 1)];
 
   return (
-    <section id="faq" className={cn("container-rail scroll-mt-36 py-16", className)}>
+    <section id="faq" className={cn("container-rail scroll-mt-aio py-16", className)}>
       <JsonLd data={jsonLd} />
       <SectionHeading index={index} label="FAQ" title={heading} />
       <div className="grid items-start gap-x-10 md:grid-cols-2">

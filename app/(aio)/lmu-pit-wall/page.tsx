@@ -330,7 +330,7 @@ export default function LmuPitWallPage() {
       />
 
       {/* 01 · Why a pit wall: prose, then Kyle's review at full size */}
-      <section id="team-pit-wall" className="container-rail scroll-mt-36 py-20">
+      <section id="team-pit-wall" className="container-rail scroll-mt-aio py-20">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <SectionHeading
@@ -372,7 +372,7 @@ export default function LmuPitWallPage() {
       </section>
 
       {/* 02 · The board itself, drawn up panel by panel */}
-      <section id="dashboard" className="scroll-mt-36 border-y border-line bg-surface/30 py-20">
+      <section id="dashboard" className="scroll-mt-aio border-y border-line bg-surface/30 py-20">
         <div className="container-rail">
           <SectionHeading
             index="02"
@@ -423,7 +423,7 @@ export default function LmuPitWallPage() {
       </section>
 
       {/* 03 · Fuel strategy: prose on the left, the panel's read-out on the right */}
-      <section id="fuel-strategy" className="container-rail scroll-mt-36 py-20">
+      <section id="fuel-strategy" className="container-rail scroll-mt-aio py-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
             <SectionHeading
@@ -477,7 +477,7 @@ export default function LmuPitWallPage() {
       </section>
 
       {/* 04 · The relay: one stint, one stop, one stint */}
-      <section id="driver-swaps" className="scroll-mt-36 border-y border-line bg-surface/30 py-20">
+      <section id="driver-swaps" className="scroll-mt-aio border-y border-line bg-surface/30 py-20">
         <div className="container-rail">
           <SectionHeading
             index="04"
@@ -593,7 +593,7 @@ export default function LmuPitWallPage() {
       </section>
 
       {/* 05 · Any browser: the address is the headline */}
-      <section id="web-pit-wall" className="container-rail scroll-mt-36 py-20">
+      <section id="web-pit-wall" className="container-rail scroll-mt-aio py-20">
         <SectionHeading
           index="05"
           label="LMU telemetry on phone & tablet"
@@ -645,7 +645,7 @@ export default function LmuPitWallPage() {
       </section>
 
       {/* 06 · Solo: Team and Solo side by side */}
-      <section id="solo-board" className="scroll-mt-36 border-y border-line bg-surface/30 py-20">
+      <section id="solo-board" className="scroll-mt-aio border-y border-line bg-surface/30 py-20">
         <div className="container-rail">
           <div className="mx-auto max-w-4xl">
             <SectionHeading
@@ -712,7 +712,7 @@ export default function LmuPitWallPage() {
       </section>
 
       {/* 07 · Setting up: heading on the left, the four steps down the right */}
-      <section id="team-setup" className="container-rail scroll-mt-36 py-20">
+      <section id="team-setup" className="container-rail scroll-mt-aio py-20">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
             <SectionHeading

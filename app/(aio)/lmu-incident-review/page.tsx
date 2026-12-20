@@ -162,7 +162,7 @@ export default function LmuIncidentReviewPage() {
       />
 
       {/* 01 · What it is: prose on the left, the facts as a spec sheet on the right */}
-      <section id="race-log" className="container-rail scroll-mt-36 py-20">
+      <section id="race-log" className="container-rail scroll-mt-aio py-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <SectionHeading
@@ -213,7 +213,7 @@ export default function LmuIncidentReviewPage() {
       </section>
 
       {/* 02 · The timeline: the whole tab, working, then what a line can be */}
-      <section id="timeline" className="scroll-mt-36 border-y border-line bg-surface/30 py-20">
+      <section id="timeline" className="scroll-mt-aio border-y border-line bg-surface/30 py-20">
         <div className="container-rail">
           <SectionHeading
             index="02"
@@ -246,7 +246,7 @@ export default function LmuIncidentReviewPage() {
       </section>
 
       {/* 03 · Replay: three steps, and the keys */}
-      <section id="replay" className="container-rail scroll-mt-36 py-20">
+      <section id="replay" className="container-rail scroll-mt-aio py-20">
         <SectionHeading
           index="03"
           label="Replay · From the game's own recording"
@@ -298,7 +298,7 @@ export default function LmuIncidentReviewPage() {
       </section>
 
       {/* 04 · How it grades: four terms, as a glossary */}
-      <section id="severity" className="scroll-mt-36 border-y border-line bg-surface/30 py-20">
+      <section id="severity" className="scroll-mt-aio border-y border-line bg-surface/30 py-20">
         <div className="container-rail grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <SectionHeading
@@ -320,7 +320,7 @@ export default function LmuIncidentReviewPage() {
       </section>
 
       {/* 05 · Protests: the paste itself is the picture */}
-      <section id="protests" className="container-rail scroll-mt-36 py-20">
+      <section id="protests" className="container-rail scroll-mt-aio py-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
           <div className="lg:col-span-5">
             <SectionHeading
@@ -360,7 +360,7 @@ export default function LmuIncidentReviewPage() {
       </section>
 
       {/* 06 · Crash cover */}
-      <section id="provisional" className="scroll-mt-36 border-y border-line bg-surface/30 py-20">
+      <section id="provisional" className="scroll-mt-aio border-y border-line bg-surface/30 py-20">
         <div className="container-rail grid gap-12 lg:grid-cols-2 lg:gap-16">
           <SectionHeading
             index="06"

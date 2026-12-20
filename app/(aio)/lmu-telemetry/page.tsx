@@ -239,7 +239,7 @@ export default function LmuTelemetryPage() {
       />
 
       {/* 01 · Review: prose on the left, the facts as a spec sheet on the right */}
-      <section id="review" className="container-rail scroll-mt-36 py-20">
+      <section id="review" className="container-rail scroll-mt-aio py-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <SectionHeading
@@ -296,7 +296,7 @@ export default function LmuTelemetryPage() {
       {/* 02 · Session report: the mock wide, then the four readings and the sheet */}
       <section
         id="session-report"
-        className="scroll-mt-36 border-y border-line bg-surface/30 py-20"
+        className="scroll-mt-aio border-y border-line bg-surface/30 py-20"
       >
         <div className="container-rail">
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-12">
@@ -373,7 +373,7 @@ export default function LmuTelemetryPage() {
       </section>
 
       {/* 03 · Lap comparison: the lap view, drawn up as a teardown */}
-      <section id="lap-comparison" className="container-rail scroll-mt-36 py-20">
+      <section id="lap-comparison" className="container-rail scroll-mt-aio py-20">
         <SectionHeading
           index="03"
           label="Review · One lap"
@@ -416,7 +416,7 @@ export default function LmuTelemetryPage() {
       {/* 04 · Reference pace: prose and spec on the left, the widget large on the right */}
       <section
         id="reference-pace"
-        className="scroll-mt-36 border-y border-line bg-surface/30 py-20"
+        className="scroll-mt-aio border-y border-line bg-surface/30 py-20"
       >
         <div className="container-rail grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
           <div className="lg:col-span-7">
@@ -472,7 +472,7 @@ export default function LmuTelemetryPage() {
       </section>
 
       {/* 05 · Leaderboards: three stages, left to right */}
-      <section id="leaderboards" className="container-rail scroll-mt-36 py-20">
+      <section id="leaderboards" className="container-rail scroll-mt-aio py-20">
         <SectionHeading
           index="05"
           label="League leaderboards"

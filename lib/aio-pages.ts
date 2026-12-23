@@ -24,7 +24,6 @@ export type AioPageKey =
   | "pit-wall"
   | "telemetry"
   | "incident-review"
-  | "force-feedback"
   // RaceRoom
   | "raceroom"
   | "r3e-overlays"
@@ -182,18 +181,6 @@ export const AIO_PAGES: readonly AioPage[] = [
     breadcrumb: "LMU Incident Review",
     sims: LMU,
   },
-  {
-    key: "force-feedback",
-    path: "/lmu-force-feedback",
-    navLabel: "Force feedback",
-    blurb: "The Wheel tab, an early alpha",
-    title: "LMU Force Feedback: Le Mans Ultimate FFB App (Alpha) | Apex AIO",
-    description:
-      "The Wheel tab builds Le Mans Ultimate force feedback from live telemetry with MyFFB: per-car auto strength, real-car effects and profiles. An early alpha.",
-    breadcrumb: "LMU Force Feedback",
-    sims: LMU,
-    related: ["peripherals"],
-  },
 
   // ── RaceRoom ──────────────────────────────────────────────────────────────
   {
@@ -297,7 +284,6 @@ export const AIO_PAGES: readonly AioPage[] = [
       "The Peripherals tab drives MOZA and Fanatec rev lights, SimHub-compatible light bars, bass shakers and pedal haptics from live telemetry in LMU and RaceRoom.",
     breadcrumb: "Rev Lights & Haptics",
     sims: BOTH,
-    related: ["force-feedback"],
   },
 
   // ── About the app ─────────────────────────────────────────────────────────

@@ -81,7 +81,6 @@ const NOT_IN_R3E: { what: string; why: string }[] = [
   { what: "Changing the pit menu", why: "RaceRoom has no way for an app to set it. The RaceRoom Pit panel reads it instead." },
   { what: "Setups and the setup optimiser", why: "Built around LMU's garage. Not offered in RaceRoom mode." },
   { what: "Team pit wall and relay", why: "RaceRoom has no team events to relay." },
-  { what: "Force feedback (Wheel tab)", why: "MyFFB drives Le Mans Ultimate. The Wheel tab says so in RaceRoom." },
   { what: "Reference pace against the aliens", why: "Ohne Speed's reference times are LMU laps." },
   { what: "Weather", why: "RaceRoom publishes none, so every lap counts as dry." },
 ];
@@ -101,7 +100,7 @@ const PAGE_FAQ = [
   },
   {
     q: "Which RaceRoom features are missing compared with Le Mans Ultimate?",
-    a: "Setups, the Fuel tab, the team pit wall, force feedback and LMU's reference pace are Le Mans Ultimate only. The pit panel reads RaceRoom's pit menu but can't change it, because RaceRoom gives apps no way to. RaceRoom publishes no weather. Everything else on this page works in both.",
+    a: "Setups, the Fuel tab, the team pit wall and LMU's reference pace are Le Mans Ultimate only. The pit panel reads RaceRoom's pit menu but can't change it, because RaceRoom gives apps no way to. RaceRoom publishes no weather. Everything else on this page works in both.",
   },
   {
     q: "Is RaceRoom included in the subscription?",

@@ -54,7 +54,6 @@ const LOADERS = {
   "practice-tab": () => import("@/components/aio/mocks/PracticeMocks").then((m) => m.PracticeTabMock),
   "review-coach": () => import("@/components/aio/mocks/LapCoachMocks").then((m) => m.ReviewCoachMock),
   peripherals: () => import("@/components/aio/mocks/PeripheralsMocks").then((m) => m.RevLightEditorMock),
-  "wheel-tab": () => import("@/components/aio/mocks/WheelMock").then((m) => m.WheelTabMock),
 } as const;
 
 export type LazyVisualId = keyof typeof LOADERS;

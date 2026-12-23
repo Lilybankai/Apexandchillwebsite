@@ -44,7 +44,7 @@ export const AIO_FAQ: readonly AioFaqItem[] = [
   {
     q: "Which sims does Apex AIO work with?",
     page: "overview",
-    a: "Le Mans Ultimate and RaceRoom Racing Experience, with the core widgets on rFactor 2 too. Pick your sim when the app opens, or switch from the chip at the top of it. The overlays, the race engineer, the leaderboards, Review, Training mode, the practice coach and the Peripherals tab work in both. Setups, the team pit wall and the Wheel tab's force feedback are Le Mans Ultimate only. One subscription covers both sims.",
+    a: "Le Mans Ultimate and RaceRoom Racing Experience, with the core widgets on rFactor 2 too. Pick your sim when the app opens, or switch from the chip at the top of it. The overlays, the race engineer, the leaderboards, Review, Training mode, the practice coach and the Peripherals tab work in both. Setups and the team pit wall are Le Mans Ultimate only. One subscription covers both sims.",
   },
   {
     q: "Can I use the overlays without streaming?",

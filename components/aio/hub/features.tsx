@@ -122,7 +122,7 @@ const SOURCES: FeatureSource[] = [
       ["Plugin", "None: Apex reads RaceRoom directly"],
       ["Ranked", "RTG, R± and REP columns, and the Leaderboard Challenge's global board"],
       ["Engineer", "Incident points against the limit, penalties with their reason, rating at the flag"],
-      ["Not in RaceRoom", "Setups, the team pit wall and force feedback"],
+      ["Not in RaceRoom", "Setups and the team pit wall"],
     ],
     visual: <LazyVisual id="r3e-standings" />,
     page: "raceroom",
@@ -323,21 +323,6 @@ const SOURCES: FeatureSource[] = [
     ],
     visual: <LazyVisual id="peripherals" />,
     page: "peripherals",
-  },
-  {
-    id: "force-feedback",
-    label: "Force feedback",
-    tag: "Wheel tab · Alpha",
-    title: "Le Mans Ultimate force feedback, from telemetry",
-    summary:
-      "The Wheel tab runs MyFFB to build LMU's force feedback from the car's live telemetry, with real-car effects and auto strength that learns each car. An early alpha: switch it on with the car stationary and keep the output limit low.",
-    specs: [
-      ["Sim", "Le Mans Ultimate only"],
-      ["Needs", "vJoy, and a DirectInput force feedback wheelbase"],
-      ["Safety", "Output limit starts at 30%; nothing is sent until you calibrate"],
-    ],
-    visual: <LazyVisual id="wheel-tab" />,
-    page: "force-feedback",
   },
 ];
 

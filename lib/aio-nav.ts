@@ -4,8 +4,7 @@ import { AIO_FEATURE_PAGES, getAioPage, type AioPage, type AioPageKey } from "@/
  * How the Apex AIO pages are grouped in the product bar's menus and the
  * footer: one menu per sim, then the parts of the app that work in both.
  *
- * A page can sit in more than one group (force feedback is an LMU page and a
- * rig page). Every page in `AIO_FEATURE_PAGES` other than the hub must be in
+ * A page can sit in more than one group. Every page in `AIO_FEATURE_PAGES` other than the hub must be in
  * at least one group, or the bar can't reach it: `AIO_NAV_ORPHANS` lists any
  * that aren't, and the bar warns about them in development.
  */
@@ -26,7 +25,7 @@ export const AIO_NAV: readonly AioNavGroup[] = [
     label: "Le Mans Ultimate",
     short: "LMU",
     intro: "Everything for LMU, from the overlays to the team pit wall.",
-    pages: ["overlays", "vr", "race-engineer", "setups", "pit-wall", "telemetry", "incident-review", "force-feedback"],
+    pages: ["overlays", "vr", "race-engineer", "setups", "pit-wall", "telemetry", "incident-review"],
   },
   {
     id: "r3e",
@@ -46,8 +45,8 @@ export const AIO_NAV: readonly AioNavGroup[] = [
     id: "rig",
     label: "Rig",
     short: "Rig",
-    intro: "Lights, shakers and force feedback, driven from the car.",
-    pages: ["peripherals", "force-feedback"],
+    intro: "Lights, shakers and pedal haptics, driven from the car.",
+    pages: ["peripherals"],
   },
 ];
 

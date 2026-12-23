@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Shared pieces for the mocks of the app's own tabs (Practice, Review's
- * Coach, Wheel, Peripherals): the window a tab sits in, a tab-style card,
+ * Coach, Peripherals): the window a tab sits in, a tab-style card,
  * and the engineer's radio log. Rebuilt in HTML from the app's panels, the
  * same way the overlay mocks are. Representative data, not live.
  *

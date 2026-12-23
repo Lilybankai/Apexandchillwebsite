@@ -29,6 +29,10 @@ const nextConfig = {
     BUILD_TIME: new Date().toISOString(),
   },
   poweredByHeader: false,
+  // Retired pages: the Wheel tab (force feedback) left the app in 1.3.33.
+  async redirects() {
+    return [{ source: "/lmu-force-feedback", destination: "/apex-overlay-system", permanent: true }];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: SECURITY_HEADERS },

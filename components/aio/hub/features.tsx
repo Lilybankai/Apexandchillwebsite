@@ -86,11 +86,11 @@ const SOURCES: FeatureSource[] = [
     tag: "SteamVR",
     title: "LMU VR overlays, fixed in the cockpit",
     summary:
-      "Your widgets inside the headset, each on its own panel, fixed in the cockpit where you put it rather than following your head. SteamVR draws the panels from outside the game, the way fpsVR draws its panels, so nothing is injected into LMU.",
+      "Your widgets inside the headset, each on its own panel, fixed in the cockpit where you put it rather than following your head. SteamVR draws the panels from outside the game, the way fpsVR draws its panels, so nothing is injected into LMU. In RaceRoom too, with the ranked rating columns in the headset.",
     specs: [
       ["Panels", "One per widget, placed by distance, height and side in 1 cm and 1° steps"],
-      ["MFD", "Driven by your wheel's pit-menu buttons; hides itself after 3 to 20 s"],
-      ["Needs", "SteamVR, with LMU started on its SteamVR launch option"],
+      ["MFD", "Driven by your wheel's pit-menu buttons; hides itself after 3 to 20 s (LMU)"],
+      ["Needs", "SteamVR, with LMU or RaceRoom started through SteamVR"],
     ],
     note: "SteamVR draws panels over the game, hands included, so place them clear of the wheel or fade them.",
     visual: <LazyVisual id="vr-cockpit" />,

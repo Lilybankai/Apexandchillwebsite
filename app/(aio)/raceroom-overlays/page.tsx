@@ -117,6 +117,10 @@ export default function RaceRoomOverlaysPage() {
               <Link href={getAioPage("overlays").path} className="text-cyan hover:underline">
                 Le Mans Ultimate
               </Link>
+              . In a headset they go on panels in the cockpit instead: see{" "}
+              <Link href={getAioPage("r3e-vr").path} className="text-cyan hover:underline">
+                RaceRoom VR overlays
+              </Link>
               .
             </>
           }

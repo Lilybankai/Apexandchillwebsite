@@ -33,8 +33,8 @@ export const PIMAX = {
   },
   /**
    * ── OPERATOR: THE DREAM AIR VIDEO ON THE VR PAGE ───────────────────────────
-   * The Pimax panel on /lmu-vr-overlays shows the headset image until a video
-   * is set here. Either:
+   * The Pimax panels on /lmu-vr-overlays and /raceroom-vr-overlays show the
+   * headset image until a video is set here (the same video on both). Either:
    *   - a YouTube video: { youtubeId: "dQw4w9WgXcQ" } (the part after v= in
    *     its link), played in YouTube's privacy-enhanced player; or
    *   - a file: save it as public/partners/pimax/dream-air.mp4 with a still of

@@ -4,23 +4,30 @@ import { PimaxDisclosure, PimaxShopButton } from "@/components/partners/Pimax";
 import { PimaxCodeCopy } from "@/components/partners/PimaxCodeCopy";
 import { PIMAX } from "@/lib/partners";
 
-const POINTS = [
-  ["Runs through", "SteamVR, via Pimax Play"],
-  ["In the headset", "Every Apex widget, each its own panel"],
-  ["Start LMU with", "Its SteamVR launch option"],
-  ["Partner code", `${PIMAX.code} · ${PIMAX.discount} off`],
-] as const;
+/** What changes between the two VR pages: the sim's name and how it starts. */
+const SIMS = {
+  lmu: { name: "Le Mans Ultimate", short: "LMU", start: "Its SteamVR launch option", widgets: "Every Apex widget" },
+  r3e: { name: "RaceRoom", short: "RaceRoom", start: "SteamVR, not the Oculus runtime", widgets: "Every RaceRoom widget" },
+} as const;
 
 /**
- * Pimax on the LMU VR page: the league's main partner, and the headset this
- * page leads with. Sits straight under the hero, before the numbered sections.
+ * Pimax on the VR pages, LMU's and RaceRoom's: the league's main partner, and
+ * the headset each page leads with. Sits straight under the hero, before the
+ * numbered sections. `sim` picks the sim's name and how it starts in SteamVR.
  *
  * The media slot shows `PIMAX.vrVideo` once one is set in lib/partners.ts, and
  * the headset until then. A YouTube video loads nothing from YouTube until it
  * is played; a file plays inline with its controls, never by itself.
  */
-export function PimaxVrPanel() {
+export function PimaxVrPanel({ sim = "lmu" }: { sim?: keyof typeof SIMS }) {
   const video = PIMAX.vrVideo;
+  const s = SIMS[sim];
+  const points = [
+    ["Runs through", "SteamVR, via Pimax Play"],
+    ["In the headset", `${s.widgets}, each its own panel`],
+    [`Start ${s.short} with`, s.start],
+    ["Partner code", `${PIMAX.code} · ${PIMAX.discount} off`],
+  ] as const;
   return (
     <section
       id="pimax"
@@ -50,7 +57,7 @@ export function PimaxVrPanel() {
             className="mt-6 h-10 w-auto sm:h-12"
           />
           <h2 id="pimax-vr-heading" className="mt-5 text-4xl font-bold leading-[0.95] text-ink sm:text-5xl">
-            Race Le Mans Ultimate in the {PIMAX.name} {PIMAX.product}
+            Race {s.name} in the {PIMAX.name} {PIMAX.product}
           </h2>
           <div className="mt-5 max-w-xl space-y-4 text-lg leading-relaxed text-muted">
             <p>
@@ -60,8 +67,8 @@ export function PimaxVrPanel() {
             </p>
             <p>
               Apex AIO&apos;s panels are drawn by SteamVR, and {PIMAX.name} headsets run SteamVR games through
-              Pimax Play, so the set-up is the same as below: start LMU with its SteamVR launch option, switch
-              on VR in Apex, and place each panel where your eyes fall on it.
+              Pimax Play, so the set-up is the same as below: start {s.short} through SteamVR, switch on VR in
+              Apex, and place each panel where your eyes fall on it.
             </p>
           </div>
 
@@ -81,7 +88,7 @@ export function PimaxVrPanel() {
               <span className="text-flag-blue">{video ? "Video" : "Partner"}</span>
             </p>
             {video && "youtubeId" in video ? (
-              <VideoEmbed videoId={video.youtubeId} title={`Apex AIO in the ${PIMAX.name} ${PIMAX.product}`} />
+              <VideoEmbed videoId={video.youtubeId} title={`Apex AIO in ${s.name} in the ${PIMAX.name} ${PIMAX.product}`} />
             ) : video ? (
               <video
                 className="aspect-video w-full bg-base object-cover"
@@ -112,7 +119,7 @@ export function PimaxVrPanel() {
               </a>
             )}
             <dl className="grid border-t border-line sm:grid-cols-2">
-              {POINTS.map(([label, value], i) => (
+              {points.map(([label, value], i) => (
                 <div
                   key={label}
                   className={

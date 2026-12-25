@@ -32,8 +32,8 @@ export const AIO_NAV: readonly AioNavGroup[] = [
     id: "r3e",
     label: "RaceRoom",
     short: "RaceRoom",
-    intro: "Overlays, radio, ranked tools and boards for RaceRoom.",
-    pages: ["raceroom", "r3e-overlays", "r3e-race-engineer", "r3e-telemetry"],
+    intro: "Overlays, VR panels, radio, ranked tools and boards for RaceRoom.",
+    pages: ["raceroom", "r3e-overlays", "r3e-vr", "r3e-race-engineer", "r3e-telemetry"],
   },
   {
     id: "coaching",

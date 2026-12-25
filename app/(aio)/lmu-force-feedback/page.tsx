@@ -155,8 +155,8 @@ export default function LmuForceFeedbackPage() {
                 closed too. Lights and shakers for the rest of the rig are on the{" "}
                 <Link href={getAioPage("peripherals").path} className="text-cyan hover:underline">
                   Peripherals tab
-                </Link>
-                .
+                </Link>{" "}
+                (in beta).
               </p>
             </div>
           </div>
@@ -216,7 +216,7 @@ export default function LmuForceFeedbackPage() {
 
       <AioRelatedPages current="force-feedback" />
 
-      <AioTrialCta body="The Wheel tab comes with the overlays, the race engineer, setups, coaching and the Peripherals tab. One subscription for everything." />
+      <AioTrialCta body="The Wheel tab comes with the overlays, the race engineer, setups, coaching and the Peripherals tab (in beta). One subscription for everything." />
     </>
   );
 }

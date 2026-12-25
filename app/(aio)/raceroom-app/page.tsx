@@ -56,8 +56,8 @@ const PARTS: { key: AioPageKey; title: string; body: string }[] = [
   },
   {
     key: "peripherals",
-    title: "Rev lights and shakers",
-    body: "MOZA and Fanatec rev lights, SimHub-compatible bars, bass shakers and pedal haptics, driven from RaceRoom's telemetry.",
+    title: "Rev lights and shakers (beta)",
+    body: "MOZA and Fanatec rev lights, SimHub-compatible bars, bass shakers and pedal haptics, driven from RaceRoom's telemetry. In beta: switch Apex to the beta channel in Settings to use it.",
   },
 ];
 
@@ -263,7 +263,7 @@ export default function RaceRoomAppPage() {
               <Check size={16} aria-hidden className="mt-1 text-success" />
               <p className="text-sm text-muted">
                 Everything else above: overlays, the engineer, boards, Review, coaching, VR panels through SteamVR, and
-                your rig&apos;s lights and shakers.
+                your rig&apos;s lights and shakers (in beta).
               </p>
             </li>
           </ul>

@@ -62,7 +62,7 @@ const LEAGUE_PAGES: LlmsLink[] = [
   {
     title: "Partners",
     path: "/partners",
-    description: "Sponsors and partners, including MOZA Racing, Rogue Energy, Sim Endurance and Andy's Man Club.",
+    description: "Sponsors and partners: main partner Pimax (Dream Air VR headset, code CHILL), plus MOZA Racing, Rogue Energy, Sim Endurance and Andy's Man Club.",
   },
   {
     title: "Merch",

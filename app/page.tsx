@@ -19,6 +19,7 @@ import { LatestReplays } from "@/components/home/LatestReplays";
 import { PartnersStrip } from "@/components/home/PartnersStrip";
 import { ChannelPartners } from "@/components/partners/ChannelPartners";
 import { AndysManClub } from "@/components/home/AndysManClub";
+import { PimaxFeature } from "@/components/partners/Pimax";
 import { CommunityCTA } from "@/components/home/CommunityCTA";
 import { JsonLd } from "@/components/aio/JsonLd";
 import { buildOrganizationJsonLd } from "@/lib/seo";
@@ -106,6 +107,10 @@ export default async function HomePage() {
       <LeagueApps />
       <MiniStandings standings={miniStandings} />
       <LatestReplays result={replays} />
+      {/* The main partner, ahead of the charity partnership and the rest. */}
+      <section className="container-rail pt-16">
+        <PimaxFeature compact />
+      </section>
       <AndysManClub />
       <PartnersStrip />
       <ChannelPartners />

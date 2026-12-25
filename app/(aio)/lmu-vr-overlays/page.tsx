@@ -6,10 +6,13 @@ import { AioRelatedPages } from "@/components/aio/AioRelatedPages";
 import { AioTrialCta } from "@/components/aio/AioTrialCta";
 import { JsonLd } from "@/components/aio/JsonLd";
 import { SectionHeading } from "@/components/aio/SectionHeading";
+import { PimaxVrPanel } from "@/components/aio/vr/PimaxVrPanel";
 import { VrCockpitMock } from "@/components/aio/vr/VrScene";
 import { VrStudio } from "@/components/aio/vr/VrStudio";
 import { VR_LABELS, VR_WIDGET_IDS } from "@/components/aio/vr/vrData";
+import { Button } from "@/components/ui/Button";
 import { AIO_PRODUCT } from "@/lib/aio";
+import { PIMAX } from "@/lib/partners";
 import type { AioFaqItem } from "@/lib/aio-faq";
 import { buildAioBreadcrumbJsonLd, buildAioPageMetadata, buildAioWebPageJsonLd } from "@/lib/aio-seo";
 
@@ -28,6 +31,12 @@ export const revalidate = 1800;
  *
  * The questions are about racing in a headset, so they live here and nowhere
  * else: the Overlays page links across rather than answering them.
+ *
+ * Pimax, the league's main partner, leads the page: a button in the hero, its
+ * own panel straight under it (components/aio/vr/PimaxVrPanel.tsx, where its
+ * video goes), a row in the spec and two answers below. Its link, code and
+ * discount come from lib/partners.ts. "Tested on" stays the headset the app
+ * was actually tested on.
  */
 const PAGE_FAQ: AioFaqItem[] = [
   {
@@ -38,7 +47,12 @@ const PAGE_FAQ: AioFaqItem[] = [
   {
     q: "Which VR headsets work with the Apex AIO VR overlay?",
     page: "vr",
-    a: "It should work with any headset that runs through SteamVR, because SteamVR is what draws the panels. So far it has been tested on a PSVR2.",
+    a: `It should work with any headset that runs through SteamVR, because SteamVR is what draws the panels. So far it has been tested on a PSVR2. Apex & Chill's official VR partner is ${PIMAX.name}, whose ${PIMAX.product} runs SteamVR games through Pimax Play.`,
+  },
+  {
+    q: `Does it work with the ${PIMAX.name} ${PIMAX.product}?`,
+    page: "vr",
+    a: `The ${PIMAX.product} runs SteamVR games through Pimax Play, and SteamVR is what draws the panels, so the set-up is the same as for any SteamVR headset: start LMU with its SteamVR launch option and switch on VR in Apex. ${PIMAX.name} is Apex & Chill's main partner, and code ${PIMAX.code} takes ${PIMAX.discount} off the ${PIMAX.product} at the ${PIMAX.name} store.`,
   },
   {
     q: "Does it work with a Meta Quest over Link or Virtual Desktop?",
@@ -85,6 +99,7 @@ const VR_SPEC = [
   ["Needs", "SteamVR, free on Steam"],
   ["Start LMU with", "Its SteamVR launch option"],
   ["Tested on", "PSVR2"],
+  ["Official VR partner", `${PIMAX.name} ${PIMAX.product}`],
   ["Injected into LMU", "Nothing"],
 ] as const;
 
@@ -177,11 +192,18 @@ export default function LmuVrOverlaysPage() {
           { value: "1 cm · 1°", label: "Each adjustment step" },
           { value: "0", label: "Injected into LMU" },
         ]}
+        actions={
+          <Button href="#pimax" variant="outline" size="lg">
+            {PIMAX.name} {PIMAX.product} · code {PIMAX.code}
+          </Button>
+        }
         points={["Every widget its own panel", "Fixed in the cockpit, not your head", "The MFD on your wheel buttons"]}
         visualCaption="VR · Headset view"
         visualMeta="Illustration"
         visual={<VrCockpitMock />}
       />
+
+      <PimaxVrPanel />
 
       {/* 01 · What it is: prose on the left, the facts as a spec sheet on the right */}
       <section id="vr" className="container-rail scroll-mt-aio py-20">
@@ -206,7 +228,12 @@ export default function LmuVrOverlaysPage() {
               </p>
               <p>
                 It needs SteamVR, with LMU started through its SteamVR launch option. It should work with any
-                headset that runs through SteamVR, and so far it has been tested on a PSVR2.
+                headset that runs through SteamVR, and so far it has been tested on a PSVR2. Our official VR
+                partner is{" "}
+                <a href="#pimax" className="text-cyan hover:underline">
+                  {PIMAX.name}
+                </a>
+                , whose {PIMAX.product} runs SteamVR games through Pimax Play.
               </p>
             </div>
           </div>

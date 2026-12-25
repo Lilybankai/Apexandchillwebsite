@@ -5,6 +5,7 @@ import { ApexChevron } from "@/components/ui/Logo";
 import { AIO_NAV } from "@/lib/aio-nav";
 import { getAioPage, type AioPageKey } from "@/lib/aio-pages";
 import { COMPARE_INDEX } from "@/lib/aio-compare";
+import { PIMAX } from "@/lib/partners";
 
 const DISCORD_URL = "https://discord.gg/MBew2Bb2hj";
 const YOUTUBE_URL = "https://youtube.com/channel/UCu7lyaGuo3sY2wWZo42-LVw";
@@ -166,6 +167,13 @@ export function Footer() {
             Proudly partnered with
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
+            <PartnerBadge
+              href={PIMAX.href}
+              rel={PIMAX.rel}
+              name={PIMAX.name}
+              note={`Main partner · Code: ${PIMAX.code}`}
+              tone="main"
+            />
             <PartnerBadge href="https://uk.mozaracing.com/?ref=Apexandchillracing" name="MOZA Racing" />
             <PartnerBadge
               href="https://rogueenergy.com/discount/ApexandChill?ref=vsodjwaa"
@@ -173,7 +181,7 @@ export function Footer() {
               note="Code: apexandchill"
             />
             <PartnerBadge href="https://simendurance.com/" name="Sim Endurance" />
-            <PartnerBadge href={ANDYS_MAN_CLUB_URL} name="Andy's Man Club" highlight />
+            <PartnerBadge href={ANDYS_MAN_CLUB_URL} name="Andy's Man Club" tone="charity" />
             <Link
               href="/partners"
               className="font-mono text-xs uppercase tracking-widest text-cyan hover:underline"
@@ -230,22 +238,28 @@ function SocialLink({
 
 function PartnerBadge({
   href,
+  rel = "noopener noreferrer",
   name,
   note,
-  highlight,
+  tone,
 }: {
   href?: string;
+  /** An affiliate link passes "sponsored noopener noreferrer". */
+  rel?: string;
   name: string;
   note?: string;
-  highlight?: boolean;
+  /** "main" for the main partner, "charity" for Andy's Man Club. */
+  tone?: "main" | "charity";
 }) {
   const content = (
     <div
       className={
         "flex flex-col items-center rounded-card border px-4 py-2 text-center transition-colors " +
-        (highlight
+        (tone === "charity"
           ? "border-pink/50 bg-pink/5 hover:border-pink"
-          : "border-line bg-elevated hover:border-cyan/40")
+          : tone === "main"
+            ? "border-flag-blue/60 bg-flag-blue/10 hover:border-flag-blue"
+            : "border-line bg-elevated hover:border-cyan/40")
       }
     >
       <span className="font-display text-sm font-semibold uppercase tracking-wide text-ink">
@@ -258,7 +272,7 @@ function PartnerBadge({
   );
   if (href) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer">
+      <a href={href} target="_blank" rel={rel}>
         {content}
       </a>
     );

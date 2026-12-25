@@ -1,6 +1,14 @@
 import Link from "next/link";
+import { PIMAX } from "@/lib/partners";
 
 const PARTNERS = [
+  {
+    name: PIMAX.name,
+    note: `Main partner · Code ${PIMAX.code} (${PIMAX.discount} off)`,
+    href: PIMAX.href,
+    rel: PIMAX.rel,
+    main: true,
+  },
   {
     name: "MOZA Racing",
     note: "Affiliate · Direct-drive hardware",
@@ -39,8 +47,13 @@ export function PartnersStrip() {
 
         <div className="flex flex-wrap gap-3">
           {PARTNERS.map((p) => (
-            <a key={p.name} href={p.href} target="_blank" rel="noopener noreferrer">
-              <div className="flex min-w-[160px] flex-col rounded-card border border-line bg-elevated px-5 py-4 transition-colors hover:border-cyan/40">
+            <a key={p.name} href={p.href} target="_blank" rel={"rel" in p ? p.rel : "noopener noreferrer"}>
+              <div
+                className={
+                  "flex min-w-[160px] flex-col rounded-card border px-5 py-4 transition-colors " +
+                  ("main" in p ? "border-flag-blue/60 bg-flag-blue/10 hover:border-flag-blue" : "border-line bg-elevated hover:border-cyan/40")
+                }
+              >
                 <span className="font-display text-lg font-semibold uppercase tracking-wide text-ink">
                   {p.name}
                 </span>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PartnerGrid } from "@/components/partners/PartnerGrid";
 import { AndysManClubFeature } from "@/components/partners/AndysManClubFeature";
+import { PimaxFeature } from "@/components/partners/Pimax";
 import { JsonLd } from "@/components/aio/JsonLd";
 import { buildBreadcrumbJsonLd } from "@/lib/seo";
 
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   title: "Partners",
   alternates: { canonical: "/partners" },
   description:
-    "The brands and partners behind Apex & Chill Racing — including MOZA Racing, Rogue Energy, Sim Endurance, and our exclusive mental-health charity partner, Andy's Man Club.",
+    "The brands and partners behind Apex & Chill Racing: our main partner Pimax, maker of the Dream Air VR headset, plus MOZA Racing, Rogue Energy, Sim Endurance and our exclusive mental-health charity partner, Andy's Man Club.",
 };
 
 export default function PartnersPage() {
@@ -33,7 +34,12 @@ export default function PartnersPage() {
         </div>
       </section>
 
-      {/* Andy's Man Club — lead with the exclusive partnership */}
+      {/* Pimax — the main partner leads the page */}
+      <section className="container-rail pt-16">
+        <PimaxFeature />
+      </section>
+
+      {/* Andy's Man Club — the exclusive charity partnership */}
       <section className="container-rail py-16">
         <AndysManClubFeature />
       </section>

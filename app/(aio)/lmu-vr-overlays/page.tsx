@@ -436,7 +436,12 @@ export default function LmuVrOverlaysPage() {
           <Link href="/lmu-race-engineer" className="text-cyan hover:underline">
             race engineer
           </Link>{" "}
-          answers on push-to-talk, which needs nothing on screen at all.
+          answers on push-to-talk, which needs nothing on screen at all. Racing RaceRoom too? The same VR tab
+          puts its widgets in the headset there, rating and reputation included:{" "}
+          <Link href="/raceroom-vr-overlays" className="text-cyan hover:underline">
+            RaceRoom VR overlays
+          </Link>
+          .
         </p>
       </section>
 

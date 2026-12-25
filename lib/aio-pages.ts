@@ -28,6 +28,7 @@ export type AioPageKey =
   // RaceRoom
   | "raceroom"
   | "r3e-overlays"
+  | "r3e-vr"
   | "r3e-race-engineer"
   | "r3e-telemetry"
   // Coaching, in both sims
@@ -123,7 +124,7 @@ export const AIO_PAGES: readonly AioPage[] = [
       "Your Le Mans Ultimate overlays inside the headset: speedo, relative, standings, fuel, track map and the MFD, each a panel fixed in the cockpit. Via SteamVR.",
     breadcrumb: "LMU VR Overlays",
     sims: LMU,
-    related: ["overlays"],
+    related: ["overlays", "r3e-vr"],
   },
   {
     key: "race-engineer",
@@ -220,6 +221,19 @@ export const AIO_PAGES: readonly AioPage[] = [
     sims: R3E,
     parent: "raceroom",
     related: ["raceroom", "overlays"],
+  },
+  {
+    key: "r3e-vr",
+    path: "/raceroom-vr-overlays",
+    navLabel: "VR overlays",
+    blurb: "Panels in the headset, rating and all",
+    title: "RaceRoom VR Overlays: R3E VR HUD for SteamVR | Apex AIO",
+    description:
+      "Your RaceRoom overlays inside the headset: standings with live rating, relative, radar, track map and tyre temps, each a panel fixed in the cockpit. Via SteamVR.",
+    breadcrumb: "RaceRoom VR Overlays",
+    sims: R3E,
+    parent: "raceroom",
+    related: ["r3e-overlays", "vr", "raceroom"],
   },
   {
     key: "r3e-race-engineer",

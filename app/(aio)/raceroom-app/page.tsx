@@ -35,6 +35,11 @@ const PARTS: { key: AioPageKey; title: string; body: string }[] = [
     body: "Standings, relative, delta, track map, radar, tyres with live temperatures, fuel, damage, inputs and a pit panel, for OBS or over the game.",
   },
   {
+    key: "r3e-vr",
+    title: "RaceRoom VR overlays",
+    body: "The same widgets on panels inside your headset, through SteamVR: rating and reputation, radar, track map and tyre temps, each fixed in the cockpit.",
+  },
+  {
     key: "r3e-race-engineer",
     title: "RaceRoom race engineer",
     body: "Incident points against the limit, cut warnings, penalties with their reason and your projected rating at the flag, on push-to-talk.",

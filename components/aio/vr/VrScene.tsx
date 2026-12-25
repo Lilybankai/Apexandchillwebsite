@@ -669,18 +669,30 @@ export function VrScene({
  */
 const HERO_ON: VrWidgetId[] = ["speedo", "relative", "standings", "fuel", "delta"];
 
-export function VrCockpitMock({ className }: { className?: string }) {
+/**
+ * RaceRoom's picture swaps the standings and relative, whose class tags are
+ * LMU's (HY, P2), for the radar and track map, which RaceRoom draws from
+ * every car's real position. Every panel here is one RaceRoom has.
+ */
+const HERO_ON_R3E: VrWidgetId[] = ["speedo", "radar", "trackmap", "tyres", "delta"];
+
+export function VrCockpitMock({ className, sim = "lmu" }: { className?: string; sim?: "lmu" | "r3e" }) {
+  const shown = sim === "r3e" ? HERO_ON_R3E : HERO_ON;
   const layout = Object.fromEntries(
     VR_WIDGET_IDS.map((id) => {
       const d = vrDefaults(id);
-      return [id, { ...d, on: HERO_ON.includes(id), opacity: id === "speedo" ? 0.85 : 1 }];
+      return [id, { ...d, on: shown.includes(id), opacity: id === "speedo" ? 0.85 : 1 }];
     }),
   ) as VrLayout;
   return (
     <VrScene
       layout={layout}
       className={className}
-      label="A driver's view in VR: the speedo, relative, standings, fuel and delta as panels floating in an LMU cockpit"
+      label={
+        sim === "r3e"
+          ? "A driver's view in VR: the speedo, radar, track map, tyres and delta as panels floating in the cockpit"
+          : "A driver's view in VR: the speedo, relative, standings, fuel and delta as panels floating in an LMU cockpit"
+      }
     />
   );
 }

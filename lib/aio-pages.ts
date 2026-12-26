@@ -202,7 +202,7 @@ export const AIO_PAGES: readonly AioPage[] = [
     path: "/raceroom-app",
     navLabel: "RaceRoom app",
     blurb: "Everything Apex AIO does in RaceRoom",
-    title: "RaceRoom App: Overlays, Race Engineer & Ranked Tools | Apex AIO",
+    title: "RaceRoom App: Overlays, Engineer & Ranked Tools | Apex AIO",
     description:
       "Apex AIO for RaceRoom Racing Experience: overlays with live ranked rating and reputation, a voice race engineer, league leaderboards, race review and coaching.",
     breadcrumb: "RaceRoom App",
@@ -214,7 +214,7 @@ export const AIO_PAGES: readonly AioPage[] = [
     path: "/raceroom-overlays",
     navLabel: "Overlays",
     blurb: "Standings with rating, a real map and radar",
-    title: "RaceRoom Overlays: R3E HUD & OBS Overlays with Rating | Apex AIO",
+    title: "RaceRoom Overlays: R3E HUD & OBS, with Rating | Apex AIO",
     description:
       "RaceRoom overlays for OBS and in-game: standings and relative with live rating and reputation, a real track map and radar, tyres, fuel and a pit panel.",
     breadcrumb: "RaceRoom Overlays",
@@ -229,7 +229,7 @@ export const AIO_PAGES: readonly AioPage[] = [
     blurb: "Panels in the headset, rating and all",
     title: "RaceRoom VR Overlays: R3E VR HUD for SteamVR | Apex AIO",
     description:
-      "Your RaceRoom overlays inside the headset: standings with live rating, relative, radar, track map and tyre temps, each a panel fixed in the cockpit. Via SteamVR.",
+      "Your RaceRoom overlays in the headset: standings with live rating, relative, radar, track map and tyre temps, each a panel fixed in the cockpit. Via SteamVR.",
     breadcrumb: "RaceRoom VR Overlays",
     sims: R3E,
     parent: "raceroom",

@@ -9,6 +9,7 @@ export const contentType = "image/png";
 
 export default function OpenGraphImage() {
   return renderAioSocialImage({
+    sim: "r3e",
     headline: "RaceRoom App",
     tagline: "Overlays, radio and ranked tools for R3E.",
   });

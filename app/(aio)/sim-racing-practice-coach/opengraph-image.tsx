@@ -9,6 +9,7 @@ export const contentType = "image/png";
 
 export default function OpenGraphImage() {
   return renderAioSocialImage({
+    sim: "both",
     headline: "Practice Coach",
     tagline: "Accuracy, habits and an AI coach.",
   });

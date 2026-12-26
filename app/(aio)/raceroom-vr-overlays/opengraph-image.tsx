@@ -9,6 +9,7 @@ export const contentType = "image/png";
 
 export default function OpenGraphImage() {
   return renderAioSocialImage({
+    sim: "r3e",
     headline: "RaceRoom VR Overlays",
     tagline: "Your rating and radar, in the headset.",
   });

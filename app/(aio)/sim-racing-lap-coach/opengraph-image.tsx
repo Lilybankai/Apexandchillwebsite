@@ -9,6 +9,7 @@ export const contentType = "image/png";
 
 export default function OpenGraphImage() {
   return renderAioSocialImage({
+    sim: "both",
     headline: "Lap Coach",
     tagline: "Where the gap is, and which laps are fair.",
   });

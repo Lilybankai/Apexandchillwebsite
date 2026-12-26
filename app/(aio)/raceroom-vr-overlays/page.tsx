@@ -121,7 +121,7 @@ const PAGE_FAQ = [
     a: "No. Apex reads RaceRoom's shared memory, which the game publishes by itself, and SteamVR draws the panels from outside the game. Nothing is installed into RaceRoom and no game file changes. With VR switched off in Apex, none of it runs.",
   },
   {
-    q: `Does it work with the ${PIMAX.name} ${PIMAX.product}?`,
+    q: `Does RaceRoom VR work with the ${PIMAX.name} ${PIMAX.product}?`,
     a: `The ${PIMAX.product} runs SteamVR games through Pimax Play, and SteamVR is what draws the panels, so run RaceRoom through SteamVR and switch on VR in Apex. ${PIMAX.name} is Apex & Chill's main partner, and code ${PIMAX.code} takes ${PIMAX.discount} off the ${PIMAX.product} at the ${PIMAX.name} store.`,
   },
   {

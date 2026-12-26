@@ -2,17 +2,44 @@ import { ImageResponse } from "next/og";
 
 export const SOCIAL_IMAGE_SIZE = { width: 1200, height: 630 };
 export const SOCIAL_IMAGE_ALT =
-  "Apex AIO System — LMU overlays, voice race engineer, setup optimiser and team pit wall";
+  "Apex AIO System — overlays, a voice race engineer, coaching and rig lights for Le Mans Ultimate and RaceRoom";
+
+/**
+ * What the card's top line and feature row say for each sim, so a shared
+ * RaceRoom page doesn't advertise LMU-only parts (the setup optimiser, the
+ * team pit wall). Pass the sims the page covers (its `sims` in
+ * lib/aio-pages.ts): "lmu", "r3e", or "both" for the hub, coaching, the rig
+ * and the changelog.
+ */
+const SIM_CARD = {
+  lmu: {
+    line: "Le Mans Ultimate · rFactor 2 · Windows",
+    features: ["20 overlays", "Voice engineer", "Setup optimiser", "Team pit wall"],
+  },
+  r3e: {
+    line: "RaceRoom Racing Experience · Windows",
+    features: ["Live rating", "Voice engineer", "Leaderboards", "VR panels"],
+  },
+  both: {
+    line: "Le Mans Ultimate · RaceRoom · Windows",
+    features: ["Overlays & VR", "Voice engineer", "Coaching", "Rig lights"],
+  },
+} as const;
+
+export type AioSocialSim = keyof typeof SIM_CARD;
 
 /**
  * The share card for any Apex AIO page. The hub renders it with its defaults;
  * each topic page passes its own headline so a shared /lmu-setups link reads
- * "LMU Setups", not the product name.
+ * "LMU Setups", not the product name, and its sim, so the line above and the
+ * features below match the page.
  */
 export function renderAioSocialImage({
   headline = "Apex AIO System",
   tagline = "Your whole pit wall in one app.",
-}: { headline?: string; tagline?: string } = {}) {
+  sim = "lmu",
+}: { headline?: string; tagline?: string; sim?: AioSocialSim } = {}) {
+  const card = SIM_CARD[sim];
   return new ImageResponse(
     (
       <div
@@ -52,7 +79,7 @@ export function renderAioSocialImage({
               textTransform: "uppercase",
             }}
           >
-            Le Mans Ultimate · rFactor 2 · Windows
+            {card.line}
           </div>
 
           <div style={{ display: "flex", flexDirection: "column" }}>
@@ -84,14 +111,14 @@ export function renderAioSocialImage({
               alignItems: "center",
               display: "flex",
               fontSize: 25,
+              gap: 24,
               justifyContent: "space-between",
             }}
           >
             <div style={{ display: "flex", gap: 30 }}>
-              <span>20 overlays</span>
-              <span>Voice engineer</span>
-              <span>Setup optimiser</span>
-              <span>Team pit wall</span>
+              {card.features.map((feature) => (
+                <span key={feature}>{feature}</span>
+              ))}
             </div>
             <div
               style={{

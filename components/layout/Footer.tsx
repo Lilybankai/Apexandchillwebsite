@@ -141,9 +141,10 @@ export function Footer() {
 
         {(Object.keys(FOOTER_NAV) as Array<keyof typeof FOOTER_NAV>).map((group) => (
           <div key={group}>
-            <h4 className="mb-4 font-mono text-xs font-semibold uppercase tracking-widest text-subtle">
+            {/* h2, not h4: a page's last heading is an h2, and the outline shouldn't skip a level. */}
+            <h2 className="mb-4 font-mono text-xs font-semibold uppercase tracking-widest text-subtle">
               {group}
-            </h4>
+            </h2>
             <ul className="space-y-2.5">
               {FOOTER_NAV[group].map((item) => (
                 <li key={item.label}>

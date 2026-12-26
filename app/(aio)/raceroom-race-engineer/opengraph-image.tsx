@@ -9,6 +9,7 @@ export const contentType = "image/png";
 
 export default function OpenGraphImage() {
   return renderAioSocialImage({
+    sim: "r3e",
     headline: "RaceRoom Race Engineer",
     tagline: "Incident points and penalties, on the radio.",
   });

@@ -9,6 +9,7 @@ export const contentType = "image/png";
 
 export default function OpenGraphImage() {
   return renderAioSocialImage({
+    sim: "both",
     headline: "Rev Lights & Haptics",
     tagline: "MOZA, Fanatec, shakers and pedals.",
   });

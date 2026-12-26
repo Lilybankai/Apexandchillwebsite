@@ -9,6 +9,7 @@ export const contentType = "image/png";
 
 export default function OpenGraphImage() {
   return renderAioSocialImage({
+    sim: "both",
     headline: "Training Overlays",
     tagline: "Chase a faster lap with Ghost HUD.",
   });

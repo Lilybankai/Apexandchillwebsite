@@ -9,5 +9,5 @@ export const size = SOCIAL_IMAGE_SIZE;
 export const contentType = "image/png";
 
 export default function TwitterImage() {
-  return renderAioSocialImage();
+  return renderAioSocialImage({ sim: "both" });
 }

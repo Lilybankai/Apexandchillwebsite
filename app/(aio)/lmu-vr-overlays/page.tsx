@@ -50,7 +50,7 @@ const PAGE_FAQ: AioFaqItem[] = [
     a: `It should work with any headset that runs through SteamVR, because SteamVR is what draws the panels. So far it has been tested on a PSVR2. Apex & Chill's official VR partner is ${PIMAX.name}, whose ${PIMAX.product} runs SteamVR games through Pimax Play.`,
   },
   {
-    q: `Does it work with the ${PIMAX.name} ${PIMAX.product}?`,
+    q: `Does LMU VR work with the ${PIMAX.name} ${PIMAX.product}?`,
     page: "vr",
     a: `The ${PIMAX.product} runs SteamVR games through Pimax Play, and SteamVR is what draws the panels, so the set-up is the same as for any SteamVR headset: start LMU with its SteamVR launch option and switch on VR in Apex. ${PIMAX.name} is Apex & Chill's main partner, and code ${PIMAX.code} takes ${PIMAX.discount} off the ${PIMAX.product} at the ${PIMAX.name} store.`,
   },

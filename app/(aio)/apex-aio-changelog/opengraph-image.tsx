@@ -9,6 +9,7 @@ export const contentType = "image/png";
 
 export default function OpenGraphImage() {
   return renderAioSocialImage({
+    sim: "both",
     headline: "Apex AIO Changelog",
     tagline: "Every update, newest first.",
   });

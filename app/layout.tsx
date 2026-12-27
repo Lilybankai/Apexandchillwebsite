@@ -1,33 +1,42 @@
 import type { Metadata, Viewport } from "next";
-import { Oswald, Barlow, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Analytics } from "@/components/analytics/Analytics";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
+/*
+ * The fonts are self-hosted from app/fonts (see its README) rather than
+ * fetched from Google Fonts at build time, so a build never depends on
+ * Google's response: one it couldn't parse failed a deploy on 26 Dec 2026.
+ */
+
 /** Condensed, mechanical display face for headings and CTAs. */
-const oswald = Oswald({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+const oswald = localFont({
+  src: "./fonts/Oswald-latin-var.woff2",
+  weight: "500 700",
   variable: "--font-display",
   display: "swap",
 });
 
 /** Slightly technical grotesque for body copy. */
-const barlow = Barlow({
-  subsets: ["latin"],
+const barlow = localFont({
   // Barlow ships one file per weight (it isn't a variable font), so only the
   // weights body copy actually uses are loaded; `font-medium` falls back to 400.
-  weight: ["400", "600", "700"],
+  src: [
+    { path: "./fonts/Barlow-latin-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/Barlow-latin-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/Barlow-latin-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-body",
   display: "swap",
 });
 
 /** Mono reserved for numeric "timing-board" data (points, positions, laps). */
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
+const jetbrainsMono = localFont({
+  src: "./fonts/JetBrainsMono-latin-var.woff2",
+  weight: "400 700",
   variable: "--font-mono",
   display: "swap",
   // Only kickers and timing data use it — don't let it compete with the

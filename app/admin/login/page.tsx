@@ -52,7 +52,7 @@ function LoginForm() {
           <Lock className="h-5 w-5 text-gradient" aria-hidden />
           <h1 className="font-display text-xl">Admin sign in</h1>
         </div>
-        <p className="text-sm text-muted">Enter the operator password to view merch orders.</p>
+        <p className="text-sm text-muted">Enter the operator password to manage orders and products.</p>
 
         <div className="space-y-1.5">
           <label htmlFor="password" className="text-sm text-muted">

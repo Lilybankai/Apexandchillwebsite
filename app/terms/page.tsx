@@ -153,8 +153,8 @@ export default function TermsPage() {
               card details — Stripe handles the payment end to end.
             </>,
             <>
-              Orders are printed and shipped by our print-on-demand partner. We currently ship to
-              the <strong>United Kingdom and Ireland</strong> only.
+              Some items are posted from our own stock. Others are made to order and shipped by our
+              print-on-demand partner. We currently ship to the <strong>United Kingdom and Ireland</strong> only.
             </>,
             <>
               Prices are shown in the currency displayed at checkout and include VAT where it

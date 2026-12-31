@@ -372,8 +372,8 @@ export interface JoinResult {
  * Merch store
  * ------------------------------------------------------------------------- */
 
-/** Which print-on-demand provider a product came from. */
-export type MerchProvider = 'tapstitch' | 'printify' | 'sample';
+/** Where a product comes from. `store` products are managed in /admin. */
+export type MerchProvider = 'store' | 'tapstitch' | 'printify' | 'sample';
 
 /**
  * A single buyable variant of a product (a size/colour combination).
@@ -394,6 +394,13 @@ export interface ProductVariant {
   available: boolean;
   /** Optional variant-specific image URL. */
   image?: string;
+  /** Units on the shelf. Absent when stock isn't counted (made to order). */
+  stock?: number;
+  sku?: string;
+  /** Barcode number, when the item has one. */
+  gtin?: string;
+  /** Manufacturer part number. */
+  mpn?: string;
 }
 
 /**
@@ -442,6 +449,41 @@ export interface Product {
   tags: string[];
   /** Optional buyer personalisation (e.g. a number printed on the back). */
   personalization?: ProductPersonalization;
+  /** Everything below is set in /admin; print-on-demand feeds leave it out. */
+  subtitle?: string;
+  /** Posted from our own stock, or made after it's ordered (the default). */
+  fulfilment?: 'stock' | 'made_to_order';
+  /** Who the operator orders a made-to-order item from. */
+  supplier?: string;
+  /** Shown in the store but not buyable yet. */
+  comingSoon?: boolean;
+  featured?: boolean;
+  badge?: string;
+  highlights?: string[];
+  features?: ProductFeature[];
+  specs?: { label: string; value: string }[];
+  boxContents?: string[];
+  compatibility?: string[];
+  faqs?: { q: string; a: string }[];
+  videoUrl?: string;
+  /** Apex AIO features this product works with, by hub feature id. */
+  aioFeatures?: string[];
+  /** Delivery price in pence. Absent = the standard rate. */
+  shippingPence?: number;
+  dispatchNote?: string;
+  brand?: string;
+  googleCategory?: string;
+  /** `false` keeps the product out of the Google Merchant Center feed. */
+  googleFeed?: boolean;
+  /** ISO date of the last edit in /admin. */
+  updatedAt?: string;
+}
+
+/** A feature block on a product page: a heading, a paragraph, maybe a photo. */
+export interface ProductFeature {
+  title: string;
+  body: string;
+  image?: string;
 }
 
 /**

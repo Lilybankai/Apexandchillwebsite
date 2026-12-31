@@ -2,141 +2,76 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { Plus, Heart, ArrowUpRight } from 'lucide-react';
 import type { Product } from '@/lib/types';
 import { cn } from '@/lib/utils';
-import { formatGBP, useCart } from '@/lib/merch/cart';
+import { formatGBP } from '@/lib/merch/cart';
 
 export interface ProductCardProps {
   product: Product;
 }
 
-/** Canonical size order so "S – 2XL" style ranges read correctly. */
-const SIZE_ORDER = ['XXS', 'XS', 'S', 'M', 'L', 'XL', '2XL', 'XXL', '3XL', 'XXXL', '4XL', '5XL'];
-
-/**
- * Short availability hint for the card footer: a size range ("S – 2XL") when
- * variants carry sizes, an option count otherwise, nothing for single-variant
- * products.
- */
-function variantHint(product: Product): string | null {
-  if (product.variants.length <= 1) return null;
-  const sizes = [...new Set(product.variants.filter((v) => v.available && v.size).map((v) => v.size as string))];
-  if (sizes.length > 1) {
-    const ranked = sizes
-      .map((s) => ({ s, i: SIZE_ORDER.indexOf(s.toUpperCase()) }))
-      .filter((x) => x.i !== -1)
-      .sort((a, b) => a.i - b.i);
-    if (ranked.length > 1) return `${ranked[0].s} – ${ranked[ranked.length - 1].s}`;
-  }
-  return `${product.variants.length} options`;
+/** The one thing worth saying over the photo, most important first. */
+function flagFor(product: Product): { label: string; className: string } | null {
+  if (product.comingSoon) return { label: 'Coming soon', className: 'bg-cyan text-black' };
+  if (!product.variants.some((v) => v.available)) return { label: 'Sold out', className: 'bg-elevated text-muted' };
+  if (product.badge) return { label: product.badge, className: 'bg-ink text-black' };
+  if (product.tags.includes('amc')) return { label: 'Charity range', className: 'bg-pink text-black' };
+  return null;
 }
 
-/**
- * A merch product tile: image (with a second-image crossfade on hover when the
- * product has one), title, price-from, and an add / choose-options action.
- * Single-variant products can be added straight from the grid; products with
- * multiple variants link through to the detail page to pick a size.
- */
+/** "5 colours", "3 options", or nothing for a product with no choice to make. */
+function choices(product: Product): string | null {
+  const colours = new Set(product.variants.map((v) => v.color).filter(Boolean)).size;
+  if (colours > 1) return `${colours} colours`;
+  return product.variants.length > 1 ? `${product.variants.length} options` : null;
+}
+
+/** A product tile. The whole tile is the link; buying happens on the product page. */
 export function ProductCard({ product }: ProductCardProps) {
-  const { add } = useCart();
-  // A required personalisation (e.g. a number) must be entered on the detail
-  // page, so such products never expose the one-tap quick-add.
-  const singleVariant =
-    product.variants.length === 1 && !product.personalization?.required ? product.variants[0] : null;
-  const isAmc = product.tags.includes('amc');
-  const hint = variantHint(product);
+  const flag = flagFor(product);
+  const choice = choices(product);
   const hoverImage = product.images[1];
+  const varies = new Set(product.variants.map((v) => v.price)).size > 1;
+  const sizes = '(max-width: 1024px) 50vw, 33vw';
 
   return (
-    <div className="group relative flex flex-col overflow-hidden rounded-card border border-line bg-surface/60 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-glow-soft">
-      <Link
-        href={`/merch/${product.handle}`}
-        className="relative block aspect-square overflow-hidden bg-elevated"
-      >
+    <Link href={`/merch/${product.handle}`} className="group flex flex-col rounded-card">
+      <div className="relative aspect-square overflow-hidden rounded-card border border-line bg-elevated transition-colors group-hover:border-cyan/60">
         <Image
           src={product.images[0]}
-          alt={product.title}
+          alt=""
           fill
-          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-          className={cn(
-            'transition-all duration-500 group-hover:scale-[1.04]',
-            // AMC logos are transparent PNGs — pad + contain so they sit nicely.
-            isAmc ? 'object-contain p-8' : 'object-cover',
-            hoverImage && 'group-hover:opacity-0',
-          )}
+          sizes={sizes}
+          className={cn('object-cover transition-opacity duration-300', hoverImage && 'group-hover:opacity-0')}
         />
         {hoverImage && (
           <Image
             src={hoverImage}
             alt=""
-            aria-hidden
             fill
-            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className={cn(
-              'opacity-0 transition-all duration-500 group-hover:scale-[1.04] group-hover:opacity-100',
-              isAmc ? 'object-contain p-8' : 'object-cover',
-            )}
+            sizes={sizes}
+            className="object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
           />
         )}
-        {/* Bottom scrim so the tile grounds into the card body */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-base/60 to-transparent"
-        />
-        {isAmc && (
-          <span className="chip absolute left-2.5 top-2.5 !border-pink/50 !bg-base/80 !text-pink backdrop-blur-sm">
-            <Heart className="h-3 w-3" />
-            Charity
+        {flag && (
+          <span className={cn('absolute left-3 top-3 rounded px-2.5 py-1 text-xs font-bold', flag.className)}>
+            {flag.label}
           </span>
         )}
-      </Link>
-
-      <div className="flex flex-1 flex-col gap-1.5 p-4 sm:p-5">
-        <div className="flex items-baseline justify-between gap-2">
-          <span className="font-mono text-[0.65rem] font-semibold uppercase tracking-widest text-subtle">
-            {product.category}
-          </span>
-          {hint && (
-            <span className="font-mono text-[0.6rem] uppercase tracking-widest text-subtle/80">
-              {hint}
-            </span>
-          )}
-        </div>
-        <Link href={`/merch/${product.handle}`} className="focus-visible:outline-none">
-          <h3 className="font-display text-base leading-tight text-ink transition-colors group-hover:text-cyan sm:text-lg">
-            {product.title}
-          </h3>
-        </Link>
-        <div className="mt-auto flex items-center justify-between gap-2 pt-3">
+      </div>
+      <div className="flex flex-1 flex-col px-1 pt-4">
+        <h3 className="text-lg leading-tight text-ink transition-colors group-hover:text-cyan sm:text-xl">
+          {product.title}
+        </h3>
+        {product.subtitle && <p className="mt-1.5 line-clamp-2 text-sm text-muted">{product.subtitle}</p>}
+        <p className="mt-auto flex flex-wrap items-baseline gap-x-3 pt-2.5">
           <span className="tabular text-lg font-bold text-ink">
-            {product.variants.length > 1 && (
-              <span className="mr-1 font-mono text-[0.65rem] font-normal uppercase tracking-widest text-subtle">
-                from
-              </span>
-            )}
+            {varies && <span className="font-sans text-sm font-normal text-muted">from </span>}
             {formatGBP(product.priceFrom)}
           </span>
-          {singleVariant ? (
-            <button
-              type="button"
-              onClick={() => add(product, singleVariant)}
-              className="inline-flex items-center gap-1 rounded-lg bg-neon-primary px-3.5 py-2 font-display text-xs uppercase tracking-wide text-white shadow-glow-soft transition-all hover:shadow-glow hover:brightness-110 active:translate-y-px"
-            >
-              <Plus className="h-3.5 w-3.5" />
-              Add
-            </button>
-          ) : (
-            <Link
-              href={`/merch/${product.handle}`}
-              className="inline-flex items-center gap-1 rounded-lg border border-cyan/40 px-3.5 py-2 font-display text-xs uppercase tracking-wide text-cyan transition-all hover:border-cyan hover:bg-cyan/10 hover:shadow-glow-cyan active:translate-y-px"
-            >
-              Options
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
-          )}
-        </div>
+          {choice && <span className="text-sm text-muted">{choice}</span>}
+        </p>
       </div>
-    </div>
+    </Link>
   );
 }

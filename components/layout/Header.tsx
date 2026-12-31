@@ -67,7 +67,7 @@ const NAV_LINKS: readonly NavItem[] = [
     ],
   },
   { href: "/about", label: "About" },
-  { href: "/merch", label: "Merch" },
+  { href: "/merch", label: "Store" },
 ] as const;
 
 const DISCORD_URL = "https://discord.gg/MBew2Bb2hj";

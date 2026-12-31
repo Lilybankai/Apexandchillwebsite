@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ShoppingBag, X, Plus, Minus, Trash2, Loader2, CheckCircle2 } from 'lucide-react';
+import { ShoppingBag, X, Plus, Minus, Trash2, Loader2 } from 'lucide-react';
 import type { CartLine } from '@/lib/types';
 import { formatGBP, lineKey, useCart } from '@/lib/merch/cart';
 
@@ -14,29 +14,14 @@ type CheckoutState = 'idle' | 'loading' | 'error';
  * cart lines with quantity controls, and starts Stripe checkout via
  * `POST /api/checkout`. The drawer is a focus-trapped modal dialog (focus in on
  * open, Tab cycles within, focus restored on close, Escape/backdrop close).
- *
- * Also clears the cart and shows a thank-you when returning from a successful
- * Stripe redirect (`?checkout=success`).
  */
 export function Cart() {
-  const { lines, count, total, update, remove, clear, hydrated } = useCart();
+  const { lines, count, total, update, remove, hydrated } = useCart();
   const [open, setOpen] = useState(false);
   const [checkout, setCheckout] = useState<CheckoutState>('idle');
   const [error, setError] = useState<string | null>(null);
-  const [thanks, setThanks] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
-
-  // Clear the cart + acknowledge a successful Stripe return.
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('checkout') === 'success') {
-      clear();
-      setThanks(true);
-      setOpen(true);
-    }
-  }, [clear]);
 
   // Focus-trap the drawer while open (WCAG 2.1.2 / 2.4.3).
   useEffect(() => {
@@ -158,15 +143,7 @@ export function Cart() {
 
             {/* Body */}
             <div className="flex-1 overflow-y-auto px-5 py-4">
-              {thanks ? (
-                <div className="py-12 text-center">
-                  <CheckCircle2 className="mx-auto h-12 w-12 text-success" />
-                  <h3 className="mt-4 font-display text-xl text-ink">Thank You!</h3>
-                  <p className="mt-2 text-sm text-muted">
-                    Your order is confirmed. Check your email for the receipt.
-                  </p>
-                </div>
-              ) : lines.length === 0 ? (
+              {lines.length === 0 ? (
                 <div className="py-12 text-center text-muted">
                   <ShoppingBag className="mx-auto mb-3 h-10 w-10 opacity-40" />
                   <p>Your cart is empty.</p>
@@ -188,7 +165,7 @@ export function Cart() {
             </div>
 
             {/* Footer */}
-            {!thanks && lines.length > 0 && (
+            {lines.length > 0 && (
               <div className="border-t border-line px-5 py-4">
                 {error && (
                   <p role="alert" className="mb-3 rounded-lg border border-flag-red/40 bg-flag-red/10 px-3 py-2 text-sm text-ink">
@@ -215,7 +192,7 @@ export function Cart() {
                   )}
                 </button>
                 <p className="mt-3 text-center font-mono text-[0.65rem] uppercase tracking-widest text-subtle">
-                  Secure checkout · Shipping to UK &amp; Ireland
+                  Delivery added at checkout · UK &amp; Ireland
                 </p>
               </div>
             )}
@@ -248,10 +225,10 @@ function CartRow({
         <Link href={`/merch/${line.handle}`} className="font-display text-sm text-ink hover:text-cyan">
           {line.title}
         </Link>
-        <span className="font-mono text-xs text-subtle">{line.variantName}</span>
-        {line.custom && (
-          <span className="font-mono text-xs text-accent">No. {line.custom}</span>
+        {line.variantName !== 'Standard' && (
+          <span className="font-mono text-xs text-subtle">{line.variantName}</span>
         )}
+        {line.custom && <span className="text-xs text-accent">Personalised: {line.custom}</span>}
         <div className="mt-auto flex items-center justify-between">
           <div className="inline-flex items-center rounded-lg border border-line">
             <button

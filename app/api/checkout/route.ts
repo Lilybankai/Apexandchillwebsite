@@ -14,8 +14,8 @@
  *     so the browser cannot tamper with what it pays. Only the quantity is taken
  *     from the client (and validated).
  *  3. FULFILMENT: on payment, `POST /api/webhooks/stripe` verifies
- *     STRIPE_WEBHOOK_SECRET and, on `checkout.session.completed`, pushes the
- *     order to Printify's Orders API. So the webhook knows which variants were
+ *     STRIPE_WEBHOOK_SECRET and, on `checkout.session.completed`, saves the
+ *     order, takes its stock and pushes any Printify items to Printify. So the webhook knows which variants were
  *     bought, we stash the trusted cart (variant id + quantity) in the session
  *     `metadata` here via {@link encodeCartMetadata}.
  *
@@ -24,10 +24,11 @@
 
 import { NextResponse } from 'next/server';
 import Stripe from 'stripe';
-import type { CartLine } from '@/lib/types';
+import type { CartLine, Product } from '@/lib/types';
 import { stripe as stripeEnv, isConfigured } from '@/lib/env';
 import { loadVariantIndex } from '@/lib/merch/store';
 import { encodeCartMetadata } from '@/lib/merch/cart-metadata';
+import { SHIPPING_COUNTRIES, orderShippingPence } from '@/lib/merch/shipping';
 
 interface CheckoutResponse {
   ok: boolean;
@@ -100,7 +101,22 @@ export async function POST(request: Request): Promise<NextResponse<CheckoutRespo
   // Re-price every line from the trusted server-side catalog. The client-supplied
   // price/title are IGNORED — only the quantity is honoured — so a crafted POST
   // cannot buy an item for an arbitrary amount (price-tampering prevention).
-  const index = await loadVariantIndex();
+  let index: Awaited<ReturnType<typeof loadVariantIndex>>;
+  try {
+    index = await loadVariantIndex();
+  } catch (err) {
+    console.error('[checkout] could not load the catalogue:', err);
+    return NextResponse.json(
+      { ok: false, error: 'We can’t check stock right now. Please try again in a few minutes.' },
+      { status: 503 },
+    );
+  }
+  // The same variant can be on two lines with different personalisation, so
+  // stock is checked against the total.
+  const wanted = new Map<string, number>();
+  for (const l of lines) wanted.set(l.variantId, (wanted.get(l.variantId) ?? 0) + l.quantity);
+
+  const products: Product[] = [];
   const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = [];
   for (const l of lines) {
     const entry = index.get(l.variantId);
@@ -119,6 +135,13 @@ export async function POST(request: Request): Promise<NextResponse<CheckoutRespo
       );
     }
     const { product, variant } = entry;
+    if (variant.stock !== undefined && (wanted.get(l.variantId) ?? 0) > variant.stock) {
+      return NextResponse.json(
+        { ok: false, error: `We only have ${variant.stock} of “${product.title}” left. Please lower the quantity.` },
+        { status: 409 },
+      );
+    }
+    products.push(product);
 
     // Enforce required personalisation against the trusted catalog — a crafted
     // POST can't skip the "number on the back" the product mandates.
@@ -139,7 +162,7 @@ export async function POST(request: Request): Promise<NextResponse<CheckoutRespo
         currency: 'gbp',
         unit_amount: Math.round(variant.price * 100), // trusted server price
         product_data: {
-          name: `${product.title} — ${variant.name}`,
+          name: variant.name === 'Standard' ? product.title : `${product.title} — ${variant.name}`,
           // Surface the buyer's personalisation on the Stripe line item too.
           ...(l.custom
             ? { description: `${product.personalization?.label ?? 'Custom'}: ${l.custom}` }
@@ -155,16 +178,18 @@ export async function POST(request: Request): Promise<NextResponse<CheckoutRespo
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',
       line_items: lineItems,
-      success_url: `${origin}/merch?checkout=success`,
+      success_url: `${origin}/orders/track?session={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/merch?checkout=cancelled`,
-      shipping_address_collection: { allowed_countries: ['GB', 'IE'] },
-      // Flat-rate £4.99 delivery on every order, regardless of basket size.
+      shipping_address_collection: { allowed_countries: [...SHIPPING_COUNTRIES] },
+      // Stock isn't held while someone pays, so don't leave the door open long.
+      // Stripe's minimum is 30 minutes; the extra one covers clock drift.
+      expires_at: Math.floor(Date.now() / 1000) + 31 * 60,
       shipping_options: [
         {
           shipping_rate_data: {
             type: 'fixed_amount',
-            fixed_amount: { amount: 499, currency: 'gbp' },
-            display_name: 'Standard shipping',
+            fixed_amount: { amount: orderShippingPence(products), currency: 'gbp' },
+            display_name: 'Standard delivery',
           },
         },
       ],

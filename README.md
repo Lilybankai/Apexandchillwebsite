@@ -165,7 +165,7 @@ secrets.**
 **Merch — Tapstitch + Printify (print-on-demand)**
 | Variable | Notes |
 | --- | --- |
-| `TAPSTITCH_API_KEY` / `TAPSTITCH_STORE_ID` | Tapstitch store credentials. |
+| `TAPSTITCH_API_KEY` / `TAPSTITCH_STORE_ID` | Unused; Tapstitch has no API. Its orders are placed by hand from `/admin`. |
 | `PRINTIFY_API_KEY` | Printify Personal Access Token (Account → Connections). |
 | `PRINTIFY_SHOP_ID` | Numeric shop id (from `GET /v1/shops.json`). Required. |
 | `PRINTIFY_AUTO_CONFIRM` | `true` = webhook sends Printify orders to production automatically; unset/`false` = create orders to review and send yourself. |
@@ -177,24 +177,32 @@ secrets.**
 | `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Client publishable key. |
 | `STRIPE_WEBHOOK_SECRET` | Verifies incoming Stripe webhooks. |
 
-### 3. Merch integration path
+### 3. The store
 
-The store reads the **Tapstitch and Printify product APIs directly** and
-normalises both into a single provider-agnostic product/variant model — so there
-is **no WordPress import/sync step** (the pain point on the old site is gone).
-Products merge into one catalog; when keys are absent, a bundled sample catalog
-is shown instead.
+**Products and stock** live in Supabase and are managed at `/admin/products`: photos,
+options, prices, stock, features, specs, FAQs and Apex AIO tie-ins. The Printify
+catalogue and the hand-coded Tapstitch list still show alongside them, until a product
+with the same web address exists in `/admin`, which then replaces it. "Move merch here"
+on the products page copies the Tapstitch list across.
 
-Checkout uses **Stripe-hosted checkout** (no card data touches this app).
-Fulfilment is wired via webhook: `POST /api/webhooks/stripe` verifies the
-signature with `STRIPE_WEBHOOK_SECRET` and, on `checkout.session.completed`,
-pushes the order to **Printify's Orders API** for print-and-ship. Register the
-endpoint in the Stripe Dashboard (Developers → Webhooks) at
-`https://<your-domain>/api/webhooks/stripe`, subscribed to
-`checkout.session.completed`. Printify orders are created but **not sent to
-production** by default — set `PRINTIFY_AUTO_CONFIRM=true` to fulfil
-automatically. Tapstitch items are logged for manual fulfilment until a Tapstitch
-Orders client is added.
+**Checkout** is Stripe-hosted. Prices and stock are checked on the server. Delivery is
+the highest rate among the basket's items (`lib/merch/shipping.ts`).
+
+**Stripe webhook:** register `https://<your-domain>/api/webhooks/stripe` for
+`checkout.session.completed`, `checkout.session.async_payment_succeeded` and
+`charge.refunded`. A paid order is saved, its stock comes off in the same database
+transaction, the operator and customer are emailed, and any Printify items go to
+Printify (as drafts unless `PRINTIFY_AUTO_CONFIRM=true`). If saving fails, the operator
+is emailed straight away and Stripe retries.
+
+**Orders** are worked through at `/admin`: status, courier, tracking number, and an
+optional email to the customer. Customers follow theirs at `/orders/track`. Customer
+emails need `ORDER_EMAIL_FROM` on a domain verified in Resend; until then only the
+operator is emailed.
+
+**Google Merchant Center:** add `https://<your-domain>/google-products.xml` as a
+scheduled product file. Drafts, coming-soon items and anything with "List on Google"
+unticked are left out.
 
 ### 4. Apply the database schema
 
@@ -204,6 +212,7 @@ standings, replays cache) via the Supabase SQL editor or CLI:
 ```bash
 # e.g. with the Supabase CLI / psql against your project
 psql "$SUPABASE_DB_URL" -f supabase/schema.sql
+psql "$SUPABASE_DB_URL" -f supabase/migrations/20261231_store.sql   # products, stock, tracking
 ```
 
 ## Build notes

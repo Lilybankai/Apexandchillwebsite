@@ -183,6 +183,7 @@ async function sendToCustomer(order: MerchOrder, subject: string, intro: string,
         ${linesTable(order, false)}
         <p style="margin:0"><strong>Delivering to</strong><br>${esc(formatAddress(order))}</p>
         <p style="color:#666">${esc(footer)}</p>
+        <p style="color:#666">You have 14 days after delivery to change your mind, except on personalised items. <a href="${SITE_URL}/returns">Returns policy</a></p>
         <p style="color:#666">${esc(SITE_NAME)}</p>`),
       text: [
         intro,
@@ -193,6 +194,7 @@ async function sendToCustomer(order: MerchOrder, subject: string, intro: string,
         `Delivering to: ${formatAddress(order)}`,
         '',
         footer,
+        `You have 14 days after delivery to change your mind, except on personalised items: ${SITE_URL}/returns`,
         SITE_NAME,
       ].join('\n'),
     },

@@ -62,6 +62,7 @@ const FOOTER_NAV = {
   Legal: [
     { href: "/terms", label: "Terms of Service" },
     { href: "/privacy", label: "Privacy Policy" },
+    { href: "/returns", label: "Returns & Refunds" },
   ],
 } as const;
 

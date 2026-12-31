@@ -1,9 +1,9 @@
 import Link from "next/link";
 
 /**
- * Shared shell for the static legal pages (`/terms`, `/privacy`).
+ * Shared shell for the static legal pages (`/terms`, `/privacy`, `/returns`).
  *
- * Keeps both documents visually identical to the rest of the site (grid hero,
+ * Keeps them visually identical to the rest of the site (grid hero,
  * kicker, container rail) while giving the long-form body a readable measure
  * that the marketing pages don't need.
  */
@@ -64,6 +64,10 @@ export function LegalPage({
             ·{" "}
             <Link href="/privacy" className="text-cyan hover:underline">
               Privacy Policy
+            </Link>{" "}
+            ·{" "}
+            <Link href="/returns" className="text-cyan hover:underline">
+              Returns &amp; Refunds
             </Link>
           </p>
         </div>

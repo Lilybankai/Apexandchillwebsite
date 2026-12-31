@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import Image from 'next/image';
 import { Plus, Minus, Check, Heart, Truck, ShieldCheck, Shirt, Undo2, PackageCheck, MessageCircle } from 'lucide-react';
 import type { Product, ProductVariant } from '@/lib/types';
@@ -445,12 +446,17 @@ export function ProductDetail({ product }: ProductDetailProps) {
             <Truck className="h-4 w-4 shrink-0 text-cyan" aria-hidden />
             Delivers to the UK &amp; Ireland, with order tracking on our site
           </li>
-          {product.fulfilment === 'stock' && !personalization && (
-            <li className="flex items-center gap-3">
-              <Undo2 className="h-4 w-4 shrink-0 text-cyan" aria-hidden />
-              14 days to change your mind after it arrives
-            </li>
-          )}
+          <li className="flex items-center gap-3">
+            <Undo2 className="h-4 w-4 shrink-0 text-cyan" aria-hidden />
+            <span>
+              {personalization?.required
+                ? 'Personalised, so only returnable if faulty. '
+                : `14 days to change your mind after it arrives${personalization ? ', unless personalised' : ''}. `}
+              <Link href="/returns" className="text-cyan underline underline-offset-4">
+                Returns policy
+              </Link>
+            </span>
+          </li>
           <li className="flex items-center gap-3">
             <ShieldCheck className="h-4 w-4 shrink-0 text-cyan" aria-hidden />
             Secure checkout powered by Stripe

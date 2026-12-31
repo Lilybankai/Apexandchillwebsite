@@ -1,7 +1,6 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Heart, PackageSearch } from 'lucide-react';
 import type { Product } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { ProductCard } from './ProductCard';
@@ -10,92 +9,78 @@ export interface ProductGridProps {
   products: Product[];
 }
 
-/** The special "Andy's Man Club" filter, matched by tag rather than category. */
+const ALL = 'Everything';
+/** Matched by the `amc` tag rather than category. */
 const AMC_FILTER = "Andy's Man Club";
 
-/**
- * Responsive product grid with category filter chips (each showing its product
- * count). Categories are derived from the catalog, plus an "All" option and a
- * dedicated Andy's Man Club filter (matched by the `amc` tag) so the charity
- * range is easy to find.
- */
+const SORTS = {
+  featured: 'Featured',
+  low: 'Price: low to high',
+  high: 'Price: high to low',
+} as const;
+
+/** The product list with category filters (taken from the products) and sorting. */
 export function ProductGrid({ products }: ProductGridProps) {
+  const [active, setActive] = useState(ALL);
+  const [sort, setSort] = useState<keyof typeof SORTS>('featured');
+
   const filters = useMemo(() => {
-    const byCategory = new Map<string, number>();
-    for (const p of products) byCategory.set(p.category, (byCategory.get(p.category) ?? 0) + 1);
-    const list: { label: string; count: number }[] = [
-      { label: 'All', count: products.length },
-      ...[...byCategory.keys()].sort().map((c) => ({ label: c, count: byCategory.get(c) ?? 0 })),
-    ];
-    const amcCount = products.filter((p) => p.tags.includes('amc')).length;
-    if (amcCount > 0) list.push({ label: AMC_FILTER, count: amcCount });
-    return list;
+    const categories = [...new Set(products.map((p) => p.category))].sort();
+    return [ALL, ...categories, ...(products.some((p) => p.tags.includes('amc')) ? [AMC_FILTER] : [])];
   }, [products]);
 
-  const [active, setActive] = useState('All');
-
   const visible = useMemo(() => {
-    if (active === 'All') return products;
-    if (active === AMC_FILTER) return products.filter((p) => p.tags.includes('amc'));
-    return products.filter((p) => p.category === active);
-  }, [products, active]);
+    const list = products.filter(
+      (p) => active === ALL || (active === AMC_FILTER ? p.tags.includes('amc') : p.category === active),
+    );
+    if (sort === 'featured') return list;
+    return list.sort((a, b) => (sort === 'low' ? a.priceFrom - b.priceFrom : b.priceFrom - a.priceFrom));
+  }, [products, active, sort]);
 
   return (
-    <div className="space-y-7">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        {filters.length > 2 ? (
-          <div className="flex flex-wrap items-center gap-2">
-            {filters.map(({ label, count }) => {
-              const isActive = label === active;
-              const isAmc = label === AMC_FILTER;
-              return (
-                <button
-                  key={label}
-                  type="button"
-                  onClick={() => setActive(label)}
-                  aria-pressed={isActive}
-                  className={cn(
-                    'inline-flex items-center gap-2 rounded-full border px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-widest transition-all duration-150',
-                    isActive
-                      ? 'border-transparent bg-neon-primary text-white shadow-glow-soft'
-                      : 'border-line text-muted hover:border-accent/50 hover:text-ink',
-                    isAmc && !isActive && 'border-pink/40 text-pink hover:border-pink hover:text-pink',
-                  )}
-                >
-                  {isAmc && <Heart className="h-3 w-3" />}
-                  {label}
-                  <span
-                    className={cn(
-                      'tabular text-[0.65rem]',
-                      isActive ? 'text-white/70' : 'text-subtle',
-                    )}
-                  >
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        ) : (
-          <div />
-        )}
-        <p aria-live="polite" className="font-mono text-[0.65rem] uppercase tracking-widest text-subtle">
-          {visible.length} {visible.length === 1 ? 'product' : 'products'}
-        </p>
-      </div>
-
-      {visible.length === 0 ? (
-        <div className="glass rounded-card p-12 text-center">
-          <PackageSearch className="mx-auto mb-3 h-10 w-10 text-subtle" aria-hidden />
-          <p className="text-muted">No products in this category yet.</p>
-        </div>
-      ) : (
-        <div key={active} className="grid animate-rise grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
-          {visible.map((product) => (
-            <ProductCard key={product.id} product={product} />
+    <div>
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-b border-line pb-5">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter products">
+          {filters.map((label) => (
+            <button
+              key={label}
+              type="button"
+              onClick={() => setActive(label)}
+              aria-pressed={label === active}
+              className={cn(
+                'min-h-10 rounded-full border px-4 text-sm font-semibold transition-colors',
+                label === active
+                  ? 'border-ink bg-ink text-black'
+                  : 'border-line text-muted hover:border-muted hover:text-ink',
+              )}
+            >
+              {label}
+            </button>
           ))}
         </div>
-      )}
+        <label className="flex items-center gap-2 text-sm text-muted">
+          Sort by
+          <select
+            value={sort}
+            onChange={(e) => setSort(e.target.value as keyof typeof SORTS)}
+            className="min-h-10 rounded-lg border border-line bg-surface px-3 text-ink"
+          >
+            {Object.entries(SORTS).map(([key, label]) => (
+              <option key={key} value={key}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <p className="sr-only" aria-live="polite">
+        {visible.length} {visible.length === 1 ? 'product' : 'products'}
+      </p>
+      <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-14">
+        {visible.map((product) => (
+          <ProductCard key={product.id} product={product} />
+        ))}
+      </div>
     </div>
   );
 }

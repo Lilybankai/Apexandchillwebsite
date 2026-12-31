@@ -61,7 +61,8 @@ export default function PrivacyPage() {
         <p>
           <strong>Merch orders.</strong> Checkout is hosted by Stripe. Stripe collects your name,
           email, delivery address and payment details; we receive the order contents, your email and
-          your delivery address so the order can be printed and shipped.{" "}
+          your delivery address so the order can be made, posted and tracked, and so we can email you
+          about it.{" "}
           <strong>Card details never touch our servers.</strong>
         </p>
         <p>
@@ -146,7 +147,8 @@ export default function PrivacyPage() {
         <LegalList
           items={[
             <>
-              <strong>Supabase</strong> — hosts the database that stores league entries.
+              <strong>Supabase</strong> — hosts the database that stores league entries and
+              store orders.
             </>,
             <>
               <strong>Stripe</strong> — takes payment for merch orders and holds the transaction
@@ -155,6 +157,14 @@ export default function PrivacyPage() {
             <>
               <strong>Our print-on-demand partner</strong> — receives your name, delivery address
               and order contents so your item can be printed and posted.
+            </>,
+            <>
+              <strong>Couriers</strong> — receive your name and delivery address to deliver items we
+              post ourselves.
+            </>,
+            <>
+              <strong>Resend</strong> — sends our order emails, which include your order contents and
+              delivery address.
             </>,
             <>
               <strong>Google (Analytics, YouTube)</strong> — site analytics and video embeds.

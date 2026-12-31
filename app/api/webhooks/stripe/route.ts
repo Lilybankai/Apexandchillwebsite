@@ -2,9 +2,9 @@
  * `POST /api/webhooks/stripe` — Stripe webhook receiver + fulfilment.
  *
  * Stripe calls this endpoint after a payment. We verify the signature with
- * `STRIPE_WEBHOOK_SECRET`, and on `checkout.session.completed` push the paid
- * order to the print-on-demand provider (currently Printify) so the items are
- * printed & shipped.
+ * `STRIPE_WEBHOOK_SECRET`, then record the paid order (which also takes its items
+ * out of stock), email the operator and the customer, and push any Printify items
+ * to Printify. A full refund in Stripe marks the order refunded.
  *
  * ── OPERATOR: GOING LIVE ─────────────────────────────────────────────────────
  *  1. Deploy the site, then in the Stripe Dashboard → Developers → Webhooks add
@@ -14,21 +14,24 @@
  *
  *     (Use the FINAL canonical host — if the site redirects to `www.`, point
  *     Stripe at the `www.` URL; Stripe does not follow redirects.)
- *  2. Subscribe it to the `checkout.session.completed` event and copy the
+ *  2. Subscribe it to `checkout.session.completed`,
+ *     `checkout.session.async_payment_succeeded` and `charge.refunded`, and copy the
  *     signing secret (`whsec_…`) into `.env.local` as STRIPE_WEBHOOK_SECRET.
  *  3. Printify orders are created but NOT sent to production by default (review
  *     + send from the Printify dashboard). Set `PRINTIFY_AUTO_CONFIRM=true` to
- *     fulfil automatically. Tapstitch items are logged for manual fulfilment
- *     until a Tapstitch Orders client is added.
+ *     fulfil automatically. Everything else is packed or ordered by hand from
+ *     /admin.
  *
  * ── RELIABILITY NOTES ────────────────────────────────────────────────────────
  *  - The raw request body is read verbatim for signature verification (do NOT
  *    parse it first — that would break the signature).
  *  - We pass the Stripe session id as Printify's `external_id`, so a webhook
  *    that Stripe retries won't create duplicate Printify orders.
- *  - Fulfilment failures are logged and still return 200 (the payment already
- *    succeeded); watch server logs / the Printify dashboard. A durable
- *    persist-and-retry queue is a future enhancement.
+ *  - An order that can't be saved is emailed to the operator at once, and we
+ *    answer 500 so Stripe keeps retrying until it is saved. Saving is idempotent
+ *    on the session id, so a retry never duplicates an order or its stock.
+ *  - A Printify failure after that is logged and still returns 200: the order is
+ *    in /admin, flagged with no Printify id.
  *
  * @packageDocumentation
  */
@@ -37,15 +40,18 @@ import { NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import { stripe as stripeEnv, isConfigured } from '@/lib/env';
 import { decodeCartMetadata } from '@/lib/merch/cart-metadata';
-import { loadVariantIndex } from '@/lib/merch/store';
+import { loadVariantIndex, type CatalogEntry } from '@/lib/merch/store';
 import {
   recordOrder,
   attachPrintifyResult,
+  markRefunded,
   type MerchOrder,
   type MerchOrderLine,
   type OrderShipping,
+  type RecordOrderResult,
 } from '@/lib/merch/orders';
-import { sendOrderNotification } from '@/lib/merch/order-email';
+import { sendOrderConfirmation, sendOrderNotification } from '@/lib/merch/order-email';
+import { revalidateStore } from '@/lib/merch/revalidate';
 import {
   createPrintifyOrder,
   type PrintifyOrderItem,
@@ -141,11 +147,30 @@ function parsePrintifyItem(variantId: string, quantity: number): PrintifyOrderIt
   return { product_id: productId, variant_id: variant, quantity };
 }
 
+/** Names and prices as Stripe charged them, in basket order. */
+async function stripeLines(stripe: Stripe, sessionId: string): Promise<{ name?: string; price?: number }[]> {
+  try {
+    const items = await stripe.checkout.sessions.listLineItems(sessionId, { limit: 100 });
+    return items.data.map((i) => ({
+      name: i.description ?? undefined,
+      price: i.price?.unit_amount != null ? i.price.unit_amount / 100 : undefined,
+    }));
+  } catch {
+    return [];
+  }
+}
+
 /**
- * Fulfil a paid session: record the order, email the operator, then auto-push
- * any Printify items. Tapstitch items are flagged for manual fulfilment.
+ * Fulfil a paid session: record the order, send the emails, then auto-push any
+ * Printify items. Everything else is flagged for the operator to pack or order.
+ *
+ * @throws when the order couldn't be saved, so that Stripe tries again.
  */
-async function fulfilSession(session: Stripe.Checkout.Session): Promise<void> {
+async function fulfilSession(stripe: Stripe, session: Stripe.Checkout.Session): Promise<void> {
+  // Bank-style payments complete checkout before the money arrives. Those come
+  // back as `async_payment_succeeded` once it has.
+  if (session.payment_status === 'unpaid') return;
+
   const cart = decodeCartMetadata(session.metadata);
   if (cart.length === 0) {
     console.warn(`[stripe-webhook] session ${session.id} had no decodable cart metadata; nothing to fulfil.`);
@@ -153,21 +178,31 @@ async function fulfilSession(session: Stripe.Checkout.Session): Promise<void> {
   }
 
   // Enrich each cart line with trusted product/variant detail from the catalog,
-  // and split into auto-fulfillable Printify items vs. manual (Tapstitch) items.
-  const index = await loadVariantIndex();
+  // and split into auto-fulfillable Printify items vs. ones we handle.
+  // If the catalogue can't be read, carry on far enough to email the operator.
+  let index = new Map<string, CatalogEntry>();
+  let catalogueError: string | null = null;
+  try {
+    index = await loadVariantIndex({ includeHidden: true });
+  } catch (err) {
+    catalogueError = err instanceof Error ? err.message : 'unknown error';
+  }
+  const paidFor = cart.every((l) => index.has(l.variantId)) ? [] : await stripeLines(stripe, session.id);
   const lines: MerchOrderLine[] = [];
   const printifyItems: PrintifyOrderItem[] = [];
   let needsManualFulfilment = false;
 
-  for (const line of cart) {
+  for (const [i, line] of cart.entries()) {
     const entry = index.get(line.variantId);
     lines.push({
       variantId: line.variantId,
       quantity: line.quantity,
-      title: entry?.product.title ?? line.variantId,
-      variantName: entry?.variant.name ?? '—',
-      unitPrice: entry?.variant.price ?? 0,
-      provider: entry?.product.provider ?? 'sample',
+      title: entry?.product.title ?? paidFor[i]?.name ?? line.variantId,
+      variantName: entry?.variant.name ?? 'Standard',
+      unitPrice: entry?.variant.price ?? paidFor[i]?.price ?? 0,
+      provider: entry?.product.provider ?? (line.variantId.startsWith('store:') ? 'store' : 'sample'),
+      ...(entry?.product.supplier ? { supplier: entry.product.supplier } : {}),
+      ...(entry?.product.fulfilment === 'stock' ? { fromStock: true } : {}),
       ...(line.custom ? { custom: line.custom } : {}),
     });
 
@@ -175,7 +210,6 @@ async function fulfilSession(session: Stripe.Checkout.Session): Promise<void> {
     if (item) {
       printifyItems.push(item);
     } else {
-      // Tapstitch (and sample) ids have no Orders API — needs manual fulfilment.
       needsManualFulfilment = true;
     }
   }
@@ -192,29 +226,30 @@ async function fulfilSession(session: Stripe.Checkout.Session): Promise<void> {
   const email = session.customer_details?.email ?? undefined;
   const customerName = session.customer_details?.name ?? undefined;
 
-  const record = await recordOrder({
-    stripeSessionId: session.id,
-    email,
-    customerName,
-    amountTotalPence,
-    currency,
-    shipping,
-    lines,
-    needsManualFulfilment,
-  });
+  const record: RecordOrderResult = catalogueError
+    ? { ok: false, created: false, order: null, error: catalogueError }
+    : await recordOrder({
+        stripeSessionId: session.id,
+        email,
+        customerName,
+        amountTotalPence,
+        currency,
+        shipping,
+        lines,
+        needsManualFulfilment,
+      });
 
-  if (!record.ok) {
-    console.error(`[stripe-webhook] failed to persist order for session ${session.id}: ${record.error}`);
-  }
-  if (!record.created) {
+  if (record.ok && !record.created) {
     console.info(`[stripe-webhook] session ${session.id} already recorded; skipping email + fulfilment.`);
     return;
   }
 
-  // 2) Email the operator (best-effort; never blocks fulfilment).
-  const orderForEmail: MerchOrder = {
+  // 2) Emails (best-effort; they never block fulfilment).
+  const order: MerchOrder = record.order ?? {
     id: '',
     stripeSessionId: session.id,
+    orderNumber: null,
+    accessToken: null,
     email,
     customerName,
     amountTotalPence,
@@ -223,13 +258,25 @@ async function fulfilSession(session: Stripe.Checkout.Session): Promise<void> {
     lines,
     needsManualFulfilment,
     status: 'new',
+    carrier: null,
+    trackingNumber: null,
+    trackingUrl: null,
+    shippedAt: null,
+    deliveredAt: null,
+    restockedAt: null,
     printifyOrderId: null,
     printifyStatus: null,
     notes: null,
     createdAt: new Date().toISOString(),
     fulfilledAt: null,
   };
-  await sendOrderNotification(orderForEmail);
+  await sendOrderNotification(order, { saved: record.ok });
+  if (!record.ok && isConfigured('supabaseAdmin')) {
+    // Stop before Printify: the retry that does save the order will push it.
+    throw new Error(`could not save order for session ${session.id}: ${record.error}`);
+  }
+  await sendOrderConfirmation(order);
+  if (record.ok) revalidateStore();
 
   // 3) Auto-push any Printify items, then record the result on the order row.
   if (printifyItems.length > 0) {
@@ -253,8 +300,16 @@ async function fulfilSession(session: Stripe.Checkout.Session): Promise<void> {
   }
 
   if (needsManualFulfilment) {
-    console.warn(`[stripe-webhook] session ${session.id} needs MANUAL (Tapstitch) fulfilment — see /admin.`);
+    console.info(`[stripe-webhook] session ${session.id} has items to pack or order by hand — see /admin.`);
   }
+}
+
+/** A full refund made in Stripe shows on the order. Part refunds don't change it. */
+async function recordRefund(stripe: Stripe, charge: Stripe.Charge): Promise<void> {
+  const paymentIntent = typeof charge.payment_intent === 'string' ? charge.payment_intent : charge.payment_intent?.id;
+  if (!charge.refunded || !paymentIntent) return;
+  const sessions = await stripe.checkout.sessions.list({ payment_intent: paymentIntent, limit: 1 });
+  if (sessions.data[0]) await markRefunded(sessions.data[0].id);
 }
 
 /**
@@ -290,17 +345,21 @@ export async function POST(request: Request): Promise<NextResponse> {
   try {
     switch (event.type) {
       case 'checkout.session.completed':
-        await fulfilSession(event.data.object);
+      case 'checkout.session.async_payment_succeeded':
+        await fulfilSession(stripe, event.data.object);
+        break;
+      case 'charge.refunded':
+        await recordRefund(stripe, event.data.object);
         break;
       default:
         // Unhandled event types are acknowledged so Stripe stops retrying them.
         break;
     }
   } catch (err) {
-    // The payment already succeeded; log and still 200 so Stripe doesn't hammer
-    // retries for a fulfilment-side error. Watch logs / the Printify dashboard.
+    // A 500 makes Stripe retry, for up to three days, until this works.
     const message = err instanceof Error ? err.message : 'unknown error';
     console.error(`[stripe-webhook] handler error for ${event.type} (${event.id}): ${message}`);
+    return NextResponse.json({ error: 'Could not process the event.' }, { status: 500 });
   }
 
   return NextResponse.json({ received: true });

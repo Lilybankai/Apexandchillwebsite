@@ -51,7 +51,8 @@ const FOOTER_NAV = {
   League: [
     { href: "/join", label: "Join the League" },
     { href: "/about", label: "About Us" },
-    { href: "/merch", label: "Merch Store" },
+    { href: "/merch", label: "Store" },
+    { href: "/orders/track", label: "Track Your Order" },
   ],
   Connect: [
     { href: DISCORD_URL, label: "Discord", external: true },

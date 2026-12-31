@@ -87,7 +87,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const products = await loadMergedCatalog();
     productEntries = products.map((p) => ({
       url: `${SITE_URL}/merch/${p.handle}`,
-      lastModified: BUILD_TIME,
+      lastModified: p.updatedAt ?? BUILD_TIME,
       changeFrequency: "weekly",
       priority: 0.6,
     }));

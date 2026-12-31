@@ -13,7 +13,7 @@ import { NextResponse } from 'next/server';
 import type { MerchFeed } from '@/lib/types';
 import { fetchTapstitchProducts } from '@/lib/merch/tapstitch';
 import { fetchPrintifyProducts } from '@/lib/merch/printify';
-import { mergeCatalogs } from '@/lib/merch/catalog';
+import { loadMergedCatalog } from '@/lib/merch/store';
 import { CACHE_TTL_SECONDS } from '@/lib/env';
 
 /**
@@ -29,7 +29,7 @@ export async function GET(): Promise<NextResponse<MerchFeed>> {
     fetchPrintifyProducts(),
   ]);
 
-  const products = mergeCatalogs(tapstitch.data, printify.data);
+  const products = await loadMergedCatalog();
   const errors = [tapstitch.error, printify.error].filter(Boolean);
 
   const body: MerchFeed = {

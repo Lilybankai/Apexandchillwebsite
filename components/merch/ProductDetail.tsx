@@ -1,11 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { Plus, Minus, Check, Heart, Truck, ShieldCheck, Shirt } from 'lucide-react';
+import { Plus, Minus, Check, Heart, Truck, ShieldCheck, Shirt, Undo2, PackageCheck, MessageCircle } from 'lucide-react';
 import type { Product, ProductVariant } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { formatGBP, useCart } from '@/lib/merch/cart';
+import { productShippingPence } from '@/lib/merch/shipping';
+import { DISCORD_URL } from '@/lib/site';
 import { Button } from '@/components/ui/Button';
 
 export interface ProductDetailProps {
@@ -30,6 +32,9 @@ const SWATCH_HEX: Record<string, string> = {
   'medium green': '#4e7c58',
 };
 
+/** At or under this many left, the page says how many. */
+const LOW_STOCK = 5;
+
 /** Swatch fill for a colour name (falls back to a neutral grey when unknown). */
 function swatchHex(name: string): string {
   return SWATCH_HEX[name.toLowerCase()] ?? '#8b8b8b';
@@ -46,7 +51,8 @@ export function ProductDetail({ product }: ProductDetailProps) {
   const { add } = useCart();
   // Colour-based apparel is chosen by a colour swatch + size; everything else
   // (single-dimension products) falls back to a flat variant list.
-  const hasColours = product.variants.some((v) => Boolean(v.color));
+  // Needs a size on every option too: that pair is how a variant is looked up.
+  const hasColours = product.variants.every((v) => Boolean(v.color && v.size));
   const firstAvailable = product.variants.find((v) => v.available) ?? product.variants[0];
 
   const [qty, setQty] = useState(1);
@@ -69,6 +75,32 @@ export function ProductDetail({ product }: ProductDetailProps) {
   const personalization = product.personalization;
   const personalizationMissing = Boolean(personalization?.required) && custom.trim().length === 0;
   const isAmc = product.tags.includes('amc');
+  // Our own stock decides how many can go in one order.
+  const maxQty = Math.max(1, Math.min(99, variant?.stock ?? 99));
+  const soldOut = !product.comingSoon && !product.variants.some((v) => v.available);
+  const buyRef = useRef<HTMLDivElement>(null);
+  const [buyInView, setBuyInView] = useState(true);
+
+  // Google's listings link straight to one option: ?variant=<id>.
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get('variant');
+    const match = product.variants.find((v) => v.id === wanted);
+    if (!match) return;
+    setColor(match.color);
+    setSize(match.size);
+    setFlatVariant(match);
+  }, [product]);
+
+  // On a phone, keep the price and button to hand once they scroll away.
+  useEffect(() => {
+    if (!buyRef.current) return;
+    const observer = new IntersectionObserver(([entry]) => setBuyInView(entry.isIntersecting));
+    observer.observe(buyRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => setQty((q) => Math.min(q, maxQty)), [maxQty]);
+
   // POD providers ship long spec-sheet descriptions; clamp them behind a toggle.
   const longDescription = product.description.length > 420;
 
@@ -134,7 +166,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
             fill
             sizes="(max-width: 1024px) 100vw, 55vw"
             priority
-            className={cn('animate-rise', isAmc ? 'object-contain p-12' : 'object-cover')}
+            className={cn('animate-rise', 'object-cover')}
           />
         </div>
         {gallery.length > 1 && (
@@ -160,7 +192,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
                     alt=""
                     fill
                     sizes="80px"
-                    className={cn(isAmc ? 'object-contain p-2' : 'object-cover')}
+                    className="object-cover"
                   />
                 </button>
               );
@@ -183,15 +215,29 @@ export function ProductDetail({ product }: ProductDetailProps) {
         <h1 className="mt-4 text-3xl font-bold leading-none text-ink sm:text-4xl lg:text-5xl">
           {product.title}
         </h1>
-        <p className="tabular mt-4 text-2xl font-bold text-ink">
-          {formatGBP(variant?.price ?? product.priceFrom)}
-        </p>
+        {product.subtitle && <p className="mt-3 text-lg leading-snug text-muted">{product.subtitle}</p>}
+        <div className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <p className="tabular text-3xl font-bold text-ink">{formatGBP(variant?.price ?? product.priceFrom)}</p>
+          <p className="text-sm text-muted">+ {formatGBP(productShippingPence(product) / 100)} delivery</p>
+        </div>
+        <StockLine product={product} variant={variant} soldOut={soldOut} />
+
+        {product.highlights && product.highlights.length > 0 && (
+          <ul className="mt-6 space-y-2.5">
+            {product.highlights.map((h) => (
+              <li key={h} className="flex items-start gap-3 text-ink">
+                <Check className="mt-1 h-4 w-4 shrink-0 text-success" aria-hidden />
+                <span className="leading-snug">{h}</span>
+              </li>
+            ))}
+          </ul>
+        )}
 
         {product.description && (
           <div className="mt-5 border-t border-line pt-5">
             <p
               className={cn(
-                'leading-relaxed text-muted',
+                'whitespace-pre-line leading-relaxed text-muted',
                 longDescription && !descExpanded && 'line-clamp-5',
               )}
             >
@@ -313,7 +359,6 @@ export function ProductDetail({ product }: ProductDetailProps) {
             <input
               id="product-personalization"
               type="text"
-              inputMode="numeric"
               value={custom}
               maxLength={personalization.maxLength ?? 32}
               onChange={(e) => setCustom(e.target.value)}
@@ -330,7 +375,16 @@ export function ProductDetail({ product }: ProductDetailProps) {
         )}
 
         {/* Quantity + add */}
-        <div className="mt-7 flex flex-wrap items-center gap-4">
+        {product.comingSoon ? (
+          <div ref={buyRef} className="mt-7">
+            <Button href={DISCORD_URL} target="_blank" rel="noopener noreferrer" size="lg" variant="discord" className="w-full">
+              <MessageCircle className="h-4 w-4" aria-hidden />
+              Hear when it launches
+            </Button>
+            <p className="mt-2 text-sm text-muted">Not on sale yet. We&apos;ll announce it in our Discord first.</p>
+          </div>
+        ) : (
+        <div ref={buyRef} className="mt-7 flex flex-wrap items-center gap-4">
           <div className="inline-flex items-center rounded-lg border border-line bg-surface/60">
             <button
               type="button"
@@ -343,9 +397,10 @@ export function ProductDetail({ product }: ProductDetailProps) {
             <span className="tabular w-10 text-center text-lg text-ink">{qty}</span>
             <button
               type="button"
-              onClick={() => setQty((q) => q + 1)}
+              onClick={() => setQty((q) => Math.min(maxQty, q + 1))}
+              disabled={qty >= maxQty}
               aria-label="Increase quantity"
-              className="flex h-12 w-12 items-center justify-center text-muted transition-colors hover:text-ink"
+              className="disabled:opacity-30 flex h-12 w-12 items-center justify-center text-muted transition-colors hover:text-ink"
             >
               <Plus className="h-4 w-4" />
             </button>
@@ -356,9 +411,11 @@ export function ProductDetail({ product }: ProductDetailProps) {
             clip
             onClick={handleAdd}
             disabled={!variant?.available || personalizationMissing}
-            className="flex-1 sm:flex-none sm:min-w-[14rem]"
+            className="flex-1"
           >
-            {added ? (
+            {soldOut || (variant && !variant.available) ? (
+              'Sold out'
+            ) : added ? (
               <>
                 <Check className="h-4 w-4" />
                 Added to Cart
@@ -371,17 +428,29 @@ export function ProductDetail({ product }: ProductDetailProps) {
             )}
           </Button>
         </div>
+        )}
 
         {/* Fulfilment trust notes */}
         <ul className="mt-8 space-y-3 border-t border-line pt-6 text-sm text-muted">
           <li className="flex items-center gap-3">
-            <Shirt className="h-4 w-4 shrink-0 text-cyan" aria-hidden />
-            Printed on demand, just for you — no waste, no overstock
+            {product.fulfilment === 'stock' ? (
+              <PackageCheck className="h-4 w-4 shrink-0 text-cyan" aria-hidden />
+            ) : (
+              <Shirt className="h-4 w-4 shrink-0 text-cyan" aria-hidden />
+            )}
+            {product.dispatchNote ??
+              (product.fulfilment === 'stock' ? 'Posted from our own stock' : 'Made to order, just for you')}
           </li>
           <li className="flex items-center gap-3">
             <Truck className="h-4 w-4 shrink-0 text-cyan" aria-hidden />
-            Ships to the UK &amp; Ireland
+            Delivers to the UK &amp; Ireland, with order tracking on our site
           </li>
+          {product.fulfilment === 'stock' && !personalization && (
+            <li className="flex items-center gap-3">
+              <Undo2 className="h-4 w-4 shrink-0 text-cyan" aria-hidden />
+              14 days to change your mind after it arrives
+            </li>
+          )}
           <li className="flex items-center gap-3">
             <ShieldCheck className="h-4 w-4 shrink-0 text-cyan" aria-hidden />
             Secure checkout powered by Stripe
@@ -395,6 +464,56 @@ export function ProductDetail({ product }: ProductDetailProps) {
           </p>
         )}
       </div>
+
+      {/* Phone buy bar. Leaves room on the right for the floating cart button. */}
+      {!product.comingSoon && !buyInView && (
+        <div className="fixed inset-x-0 bottom-0 z-[80] border-t border-line bg-base/95 py-3 pl-4 pr-24 backdrop-blur lg:hidden">
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className="truncate text-sm text-muted">{product.title}</p>
+              <p className="tabular font-bold text-ink">{formatGBP(variant?.price ?? product.priceFrom)}</p>
+            </div>
+            <Button
+              onClick={() => (personalizationMissing ? buyRef.current?.scrollIntoView({ block: 'center' }) : handleAdd())}
+              disabled={!variant?.available}
+            >
+              {!variant?.available ? 'Sold out' : added ? 'Added' : 'Add to cart'}
+            </Button>
+          </div>
+        </div>
+      )}
     </div>
+  );
+}
+
+/** One line under the price: in stock, nearly gone, sold out, or made to order. */
+function StockLine({
+  product,
+  variant,
+  soldOut,
+}: {
+  product: Product;
+  variant: ProductVariant | undefined;
+  soldOut: boolean;
+}) {
+  let tone = 'text-success';
+  let label = 'In stock';
+  if (product.comingSoon) {
+    tone = 'text-cyan';
+    label = 'Coming soon';
+  } else if (soldOut || !variant?.available) {
+    tone = 'text-flag-red';
+    label = soldOut ? 'Sold out' : 'This option is sold out';
+  } else if (variant.stock !== undefined && variant.stock <= LOW_STOCK) {
+    tone = 'text-flag-amber';
+    label = `Only ${variant.stock} left`;
+  } else if (product.fulfilment !== 'stock') {
+    label = 'Available, made to order';
+  }
+  return (
+    <p className={cn('mt-3 flex items-center gap-2 text-sm font-semibold', tone)} aria-live="polite">
+      <span className="h-2 w-2 rounded-full bg-current" aria-hidden />
+      {label}
+    </p>
   );
 }

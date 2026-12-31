@@ -82,6 +82,7 @@ const TOOL_PAGES: LlmsLink[] = [
 ];
 
 const POLICY_PAGES: LlmsLink[] = [
+  { title: "Returns & Refunds", path: "/returns", description: "How to return a store order, and how refunds work." },
   { title: "Privacy Policy", path: "/privacy", description: "How the site handles personal data and cookies." },
   { title: "Terms of Service", path: "/terms", description: "Terms for using the website and its services." },
 ];

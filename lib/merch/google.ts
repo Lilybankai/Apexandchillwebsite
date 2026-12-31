@@ -110,6 +110,20 @@ export function buildProductJsonLd(product: Product): object | null {
     },
     shippingDestination: SHIPPING_COUNTRIES.map((c) => ({ '@type': 'DefinedRegion', addressCountry: c })),
   };
+  // Personalised items are exempt from the 14 days. Keep in step with /returns.
+  const returnPolicy = {
+    '@type': 'MerchantReturnPolicy',
+    applicableCountry: SHIPPING_COUNTRIES,
+    merchantReturnLink: `${SITE_URL}/returns`,
+    ...(product.personalization?.required
+      ? { returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted' }
+      : {
+          returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+          merchantReturnDays: 14,
+          returnMethod: 'https://schema.org/ReturnByMail',
+          returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
+        }),
+  };
   const toNode = (v: ProductVariant) => ({
     '@type': 'Product',
     name: fullName(product, v),
@@ -129,6 +143,7 @@ export function buildProductJsonLd(product: Product): object | null {
       availability: `https://schema.org/${v.available ? 'InStock' : 'OutOfStock'}`,
       itemCondition: 'https://schema.org/NewCondition',
       shippingDetails,
+      hasMerchantReturnPolicy: returnPolicy,
     },
   });
   if (product.variants.length === 1) {

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Clause, LegalList, LegalPage } from "@/components/legal/LegalPage";
+import { BUSINESS_ADDRESS } from "@/lib/site";
 
 /**
  * `/privacy` — Privacy Policy.
@@ -11,8 +12,7 @@ import { Clause, LegalList, LegalPage } from "@/components/legal/LegalPage";
  *   • YouTube embeds on /live and /replays
  * Keep this page in step whenever one of those data flows changes.
  *
- * OPERATOR NOTE: not legal advice. Fill in the controller name/address in
- * {@link CONTROLLER} and confirm your ICO registration position before launch.
+ * OPERATOR NOTE: not legal advice. The address lives in `lib/site.ts`. Confirm your ICO registration position before launch.
  */
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -24,10 +24,9 @@ export const metadata: Metadata = {
 const CONTACT_EMAIL = "apexandchillracing@outlook.com";
 const DISCORD_URL = "https://discord.gg/MBew2Bb2hj";
 
-/** TODO(operator): replace with the registered controller name and postal address. */
 const CONTROLLER = {
   name: "Apex & Chill Racing",
-  address: "[Registered address — to be supplied]",
+  address: BUSINESS_ADDRESS.join(", "),
 };
 
 export default function PrivacyPage() {
@@ -36,7 +35,7 @@ export default function PrivacyPage() {
       kicker="Legal"
       title="Privacy Policy"
       intro="What we collect, why we collect it, who we share it with and how to get it back or get it deleted. Short version: we ask for the minimum needed to put you on a grid or get your merch to your door."
-      lastUpdated="2026-08-21"
+      lastUpdated="2026-12-31"
     >
       <Clause id="controller" number={1} title="Who is responsible for your data">
         <p>

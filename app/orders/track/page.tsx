@@ -131,7 +131,11 @@ function OrderView({ order, justPaid }: { order: MerchOrder; justPaid: boolean }
         <a href={`mailto:${CONTACT_EMAIL}`} className="text-cyan underline underline-offset-4">
           Email us
         </a>{' '}
-        with your order number.
+        with your order number, or read our{' '}
+        <Link href="/returns" className="text-cyan underline underline-offset-4">
+          returns policy
+        </Link>
+        .
       </p>
     </>
   );

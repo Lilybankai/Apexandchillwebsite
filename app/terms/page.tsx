@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Clause, LegalList, LegalPage } from "@/components/legal/LegalPage";
+import { BUSINESS_ADDRESS } from "@/lib/site";
 
 /**
  * `/terms` — Terms of Service.
@@ -7,8 +8,7 @@ import { Clause, LegalList, LegalPage } from "@/components/legal/LegalPage";
  * OPERATOR NOTE: this is a plain-English starting point written to match what
  * the site actually does (league sign-ups, Stripe-hosted merch checkout with
  * print-on-demand fulfilment, Discord community). It is not legal advice — have
- * it reviewed before you rely on it, and fill in the registered entity name and
- * postal address in {@link OPERATOR} below.
+ * it reviewed before you rely on it. The postal address lives in `lib/site.ts`.
  */
 export const metadata: Metadata = {
   title: "Terms of Service",
@@ -20,10 +20,9 @@ export const metadata: Metadata = {
 const CONTACT_EMAIL = "apexandchillracing@outlook.com";
 const DISCORD_URL = "https://discord.gg/MBew2Bb2hj";
 
-/** TODO(operator): replace with the registered trading name and postal address. */
 const OPERATOR = {
   name: "Apex & Chill Racing",
-  address: "[Registered address — to be supplied]",
+  address: BUSINESS_ADDRESS.join(", "),
 };
 
 export default function TermsPage() {
@@ -32,7 +31,7 @@ export default function TermsPage() {
       kicker="Legal"
       title="Terms of Service"
       intro="These terms set out the deal between you and Apex & Chill Racing when you use this website, enter one of our leagues, buy from the merch store or take part in our community."
-      lastUpdated="2026-08-21"
+      lastUpdated="2026-12-31"
     >
       <Clause id="who-we-are" number={1} title="Who we are">
         <p>
@@ -166,10 +165,10 @@ export default function TermsPage() {
             </>,
             <>
               <strong>Your right to cancel:</strong> if you&apos;re a consumer in the UK or EU you
-              generally have 14 days from delivery to change your mind, and a further 14 days to
-              return the goods. Personalised or made-to-order items may be excluded. Faulty or
-              misdescribed items are always refundable or replaceable — email{" "}
-              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and we&apos;ll sort it.
+              have 14 days from delivery to change your mind, and a further 14 days to return the
+              goods. Personalised items are excluded unless they&apos;re faulty. Our{" "}
+              <a href="/returns">returns policy</a> explains how, who pays the postage, and what
+              happens with faulty items.
             </>,
           ]}
         />

@@ -192,7 +192,10 @@ export function Cart() {
                   )}
                 </button>
                 <p className="mt-3 text-center font-mono text-[0.65rem] uppercase tracking-widest text-subtle">
-                  Delivery added at checkout · UK &amp; Ireland
+                  Delivery added at checkout · UK &amp; Ireland ·{' '}
+                  <Link href="/returns" className="underline underline-offset-4 hover:text-cyan" onClick={() => setOpen(false)}>
+                    Returns
+                  </Link>
                 </p>
               </div>
             )}

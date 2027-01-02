@@ -312,10 +312,10 @@ const SOURCES: FeatureSource[] = [
   {
     id: "rev-lights",
     label: "Rev lights & haptics",
-    tag: "Peripherals",
+    tag: "Peripherals · Beta",
     title: "Rev lights, bass shakers and pedal haptics",
     summary:
-      "The Peripherals tab drives the rest of the rig from live telemetry, with Pit House and SimHub closed: rev lights on MOZA and Fanatec rims and SimHub-firmware bars, bass shakers on the seat and shakers on the pedals.",
+      "The Peripherals tab drives the rest of the rig from live telemetry, with Pit House and SimHub closed: rev lights on MOZA and Fanatec rims and SimHub-firmware bars, bass shakers on the seat and shakers on the pedals. In beta: switch Apex to the beta channel in Settings to use it.",
     specs: [
       ["MOZA", "Rim lights: rev bar, shift flash, limiter and flags. Tested on an R12 + KS"],
       ["Fanatec", "Rim rev lights, new and not yet tried on every rim"],

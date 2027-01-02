@@ -143,7 +143,8 @@ export default async function ApexAioSystemPage() {
                 review of every lap you&apos;ve driven. In <Link href="/raceroom-app" className={TOPIC_LINK}>RaceRoom</Link>{" "}
                 too, plus <Link href="/sim-racing-training-overlays" className={TOPIC_LINK}>training overlays</Link>, a{" "}
                 <Link href="/sim-racing-practice-coach" className={TOPIC_LINK}>practice coach</Link> and{" "}
-                <Link href="/sim-racing-rev-lights" className={TOPIC_LINK}>rev lights and shakers</Link> for the rig.
+                <Link href="/sim-racing-rev-lights" className={TOPIC_LINK}>rev lights and shakers</Link> for the rig
+                (in beta).
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Button href={DOWNLOAD_PATH} size="lg" clip download={INSTALLER_FILENAME}>

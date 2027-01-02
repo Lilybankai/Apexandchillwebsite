@@ -195,7 +195,6 @@ export const AIO_METADATA: Metadata = {
     "sim racing practice coach",
     "AI driving coach sim racing",
     "sim racing lap comparison",
-    "LMU force feedback",
     "MOZA rev lights",
     "Fanatec rev lights",
     "bass shaker software",
@@ -267,7 +266,6 @@ export function buildAioSoftwareJsonLd(release: AioRelease = AIO_FALLBACK_RELEAS
       "Lap coach with Show me and fair-comparison chips on the leaderboards",
       "Rev lights for MOZA and Fanatec wheels and SimHub-compatible light bars",
       "Bass shakers and pedal haptics from live telemetry",
-      "Le Mans Ultimate force feedback through MyFFB (early alpha)",
     ],
     publisher: {
       "@type": "Organization",

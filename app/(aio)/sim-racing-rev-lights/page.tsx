@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
 import { AioPageHero } from "@/components/aio/AioPageHero";
 import { AioFaq } from "@/components/aio/AioFaq";
@@ -7,7 +6,6 @@ import { AioTopicJsonLd } from "@/components/aio/AioTopicJsonLd";
 import { AioTrialCta } from "@/components/aio/AioTrialCta";
 import { SectionHeading } from "@/components/aio/SectionHeading";
 import { PeripheralsGalleryMock, RevLightEditorMock, ShakersMock } from "@/components/aio/mocks/PeripheralsMocks";
-import { getAioPage } from "@/lib/aio-pages";
 import { buildAioPageMetadata } from "@/lib/aio-seo";
 
 export const metadata = buildAioPageMetadata("peripherals");
@@ -235,11 +233,7 @@ export default function RevLightsPage() {
             />
             <p className="text-sm text-subtle">
               Not supported yet? <strong className="text-ink">Copy list</strong> gives you the details to send us on
-              Discord. Wheel screens are next. For force feedback in Le Mans Ultimate, see the{" "}
-              <Link href={getAioPage("force-feedback").path} className="text-cyan hover:underline">
-                Wheel tab
-              </Link>
-              .
+              Discord. Wheel screens are next.
             </p>
           </div>
           <dl className="border-t border-line lg:col-span-7">
